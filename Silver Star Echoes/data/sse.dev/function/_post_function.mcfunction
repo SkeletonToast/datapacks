@@ -13,12 +13,12 @@ execute as @a[tag=InCombat] run scoreboard players operation @s generic_t = @s A
 execute as @a[tag=InCombat] run scoreboard players operation @s generic_a = @s AttackDamage
 execute as @a[tag=InCombat] run scoreboard players operation @s generic_b = @s generic_a
 execute as @a[tag=InCombat] run scoreboard players operation @s generic_b %= #const.100 value
-execute as @a[tag=InCombat] run function math:divide/int {score:generic_a,div:100}
+execute as @a[tag=InCombat] run scoreboard players operation @s generic_a /= #const.100 value
 
 execute as @a[tag=InCombat] run scoreboard players operation @s generic_s = @s AttackSpeed
 execute as @a[tag=InCombat] run scoreboard players operation @s generic_p = @s AttackSpeed
 execute as @a[tag=InCombat] run scoreboard players operation @s generic_p %= #const.100 value
-execute as @a[tag=InCombat] run function math:divide/int {score:generic_s,div:100}
+execute as @a[tag=InCombat] run scoreboard players operation @s generic_s /= #const.100 value\
 
 # combat bar display
 execute as @a if score @s pause_actionbars matches 1.. run return fail

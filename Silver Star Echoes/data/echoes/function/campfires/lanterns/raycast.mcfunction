@@ -1,1 +1,3 @@
 $function raycast:either_specific {particle:"particle smoke ~ ~ ~ 0 0 0 0 1 normal @a",increment_distance:"0.25",max_lifetime:"$(value)",block:"#ss_lib:nonsolidblocks",condition:"unless",run_on_block_success:"function echoes:campfires/lanterns/light",entity:"#ss_lib:hostile",run_on_entity_success:"function echoes:campfires/lanterns/cleanse",solid_block_collision:true}
+execute at @s anchored eyes run playsound item.firecharge.use player @a ^ ^ ^2 0.5 1.4
+execute at @s anchored eyes run playsound entity.allay.item_thrown player @a ^ ^ ^2 1 0.6

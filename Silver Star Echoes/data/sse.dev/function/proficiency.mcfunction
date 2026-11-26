@@ -72,7 +72,7 @@ tellraw @s [""]
 tellraw @s [{"text":"Soul: ","color":"gray"}]
 execute if items entity @s weapon.mainhand #echoes:golden_weapon run tellraw @s [{"text":" Golden Weapon: +Soul","color":"light_purple"}]
 execute if items entity @s weapon.mainhand *[enchantments~[{"enchantments":"echoes:halo_breaker"}]] run tellraw @s [{"text":" Halo Breaker: +Soul","color":"light_purple"}]
-execute if items entity @s weapon.mainhand *[enchantments~[{"enchantments":"echoes:black_gold_halo_breaker"}]] run tellraw @s [{"text":" Black Gold Halo Breaker: 0 Soul","color":"light_purple"}]
+execute if items entity @s weapon.mainhand *[enchantments~[{"enchantments":"echoes:black_gold_halo_breaker"}]] run tellraw @s [{"text":" Black Gold Halo Breaker: -100% Soul","color":"light_purple"}]
 
 tellraw @s [""]
 tellraw @s [{"text":"Mind: ","color":"gray"}]
