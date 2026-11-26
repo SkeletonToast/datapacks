@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+      "movement": {
+        "vertical_speed": {
+          "min": 5,
+          "max": 20
+        }
+      },
+      "flags": {
+        "is_on_ground": false
+      }
+    }
+  }

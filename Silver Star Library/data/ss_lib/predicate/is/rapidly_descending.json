@@ -4,7 +4,7 @@
     "predicate": {
       "movement": {
         "vertical_speed": {
-          "min": -20
+          "max": -20
         },
         "fall_distance": {
           "max": 0

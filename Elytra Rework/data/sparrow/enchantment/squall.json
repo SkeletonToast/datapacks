@@ -1,0 +1,29 @@
+{
+  "anvil_cost": 1,
+  "description": {
+    "text": "Squall"
+  },
+  "effects": {
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "sparrow:enchantment/squall"
+        }
+      }
+    ]
+  },
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 8
+  },
+  "max_cost": {
+    "base": 15,
+    "per_level_above_first": 8
+  },
+  "max_level": 3,
+  "slots": ["chest"],
+  "supported_items": "minecraft:elytra",
+  "exclusive_set": "#sparrow:elytra",
+  "weight": 1
+}

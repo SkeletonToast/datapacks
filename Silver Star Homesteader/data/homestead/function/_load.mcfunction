@@ -7,6 +7,8 @@ function homestead:characters/_load
 
 scoreboard objectives add homestead.day_title_eligible dummy
 
+scoreboard objectives add homestead.double_jump dummy
+
 # statistics
 scoreboard objectives add homestead.player_kills playerKillCount
 scoreboard objectives add homestead.player_deaths killed_by:player

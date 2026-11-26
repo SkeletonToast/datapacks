@@ -6,10 +6,10 @@ function echoes:player/encumbrance/_main
 
 function echoes:player/healing_items
 
-function echoes:player/elytra_scaling/_main
-execute as @a[scores={boost_visual_effects=0..}] run function echoes:player/elytra_scaling/boost_visuals
-# clear @a[scores={OnGround=1}] firework_rocket[custom_data~{elytra_boost:true}]
-# clear @a[scores={FallFlying=0}] firework_rocket[custom_data~{elytra_boost:true}]
+# function echoes:player/elytra_scaling/_main
+# execute as @a[scores={boost_visual_effects=0..}] run function echoes:player/elytra_scaling/boost_visuals
+    # disabled in favor of sparrow elytra datapack
+execute as @a[scores={Mind=31..}] run function echoes:player/elytra_scaling/sparrow
 
 execute as @a[scores={SoftRestOrRespawn=1}] run function echoes:player/grant_recipes
 

@@ -8,8 +8,8 @@ scoreboard players set @a luck_chance -1
 function ss_lib:_pre_function
 function ss_lib:status/_pre_function
 function echoes:elixir/_pre_function
-function echoes:player/_pre_function
 function echoes:stats/_pre_function
+function echoes:player/_pre_function
 
 # function echoes:classes/_pre_function
 # function echoes:classes/_tick

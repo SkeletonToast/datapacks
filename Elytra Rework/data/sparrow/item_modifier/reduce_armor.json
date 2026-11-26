@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:set_components",
+  "components": {
+    "minecraft:attribute_modifiers": [
+      {
+        "type": "minecraft:armor",
+        "id": "sparrow:armor.elytra",
+        "amount": -2,
+        "operation": "add_value",
+        "slot": "chest"
+      }
+    ]
+  }
+}

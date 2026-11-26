@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:all_of",
+  "terms": [
+    {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "minecraft:equipment": {
+            "chest": {
+              "items": "minecraft:elytra",
+              "components": {
+                "minecraft:custom_data": {
+                  "sparrow": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "minecraft:nbt": "{FallFlying:1b}"
+      }
+    },
+    {
+      "type": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "minecraft:equipment": {
+          "chest": {
+            "items": "minecraft:elytra"
+          }
+        }
+      }
+    }
+  ]
+}

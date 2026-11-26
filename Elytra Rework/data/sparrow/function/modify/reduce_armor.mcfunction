@@ -1,0 +1,1 @@
+item modify entity @s armor.chest sparrow:reduce_armor

@@ -1,0 +1,1 @@
+{"type":"minecraft:random_chance","chance":{"type":"minecraft:div","left":{"type":"storage","storage":"sparrow:division","path":"left"},"right":{"type":"storage","storage":"sparrow:division","path":"right"}}}

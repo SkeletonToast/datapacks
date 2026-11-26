@@ -1,12 +1,21 @@
 ## Supplemental / Standalone Packs
-Echo Alchemy
+Echo Alchemist / The Alchemist / Elixir+ / Imperyal Alchemy / Crucible
     - bunch of new potion effects / ways to obtain them?
     - this could be the thing that removes milk clearing effects
+Echo Dancer / Duelist's Dance / Movement+
+Firekeepers
+Elytra Nerf
+    - Changes elytra so that they can no longer be used to glide as normal, but you can crouch while falling to slow your descent.
+        - This greatly decreases your air drag, so you can still move quickly.
+    - You can also hold jump to slightly float upwards, while in midair.
+    - Also decreases damage from back attacks?
+        - Maybe make an enchantment for this
 
 ## Talisman
 - Maybe rework talisman so that it also takes inputs for a source, and make it more compatible with any other datapack?
     - set it to use storage instead of a score
 - this could let you add some basic talismans for homesteader maybe
+- add in unequip files for talisman
 
 ## Homesteader
 - fix scouring stones so that they actually get consumed and do kindling effects
@@ -233,6 +242,7 @@ NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to runni
 - circle node counting change
 - elixir advancement added
 - update to gamerule defaults
+- changes to descending predicates (changed min vertical speed to max)
 
 
 ## Major Changes

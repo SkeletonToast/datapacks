@@ -1,0 +1,1 @@
+execute store result score @s sparrow.vertical_motion run data get entity @s Motion[1] 10000
