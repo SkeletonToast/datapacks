@@ -1,6 +1,15 @@
 {
   "parent": "minecraft:nether/brew_potion",
-  "criteria": {},
+  "criteria": {
+    "elixir": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "elixir"
+    ]
+  ],
   "display": {
     "description": {
       "translate": "Have all Elixir statuses applied at the same time"
@@ -10,7 +19,7 @@
       "id": "minecraft:milk_bucket"
     },
     "title": {
-      "text": "Where The Hell Am I"
+      "text": "Where Am I? What Year Is It"
     }
   },
   "rewards": {

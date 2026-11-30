@@ -10,6 +10,7 @@ scoreboard players operation @s generic_a = @s Mind
 scoreboard players remove @s generic_a 30
 scoreboard players operation @s generic_a *= #const.10 value
 scoreboard players operation @s sparrow.launch_strength += @s generic_a
+# scoreboard players operation @s[scores={sparrow.on_ground=-1}] sparrow.glide_strength += @s generic_a
 
 execute as @s[scores={sparrow.is_dashing=1}] if score @s sparrow.dash_charges > @s generic_m run xp add @s -3 points
 execute as @s[scores={sparrow.is_dashing=1}] if score @s sparrow.dash_charges > @s generic_m run function echoes:player/elytra_scaling/sprint_boost_particles

@@ -11,6 +11,7 @@ scoreboard objectives add sparrow.is_dashing dummy
 scoreboard objectives add sparrow.dash_buffer dummy
 
 scoreboard objectives add sparrow.launch_strength dummy
+scoreboard objectives add sparrow.glide_strength dummy
 
 scoreboard objectives add value dummy
 

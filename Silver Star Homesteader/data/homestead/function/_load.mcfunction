@@ -5,6 +5,9 @@ function familiars:_load
 function homestead:gamerule/_load
 function homestead:characters/_load
 
+execute unless score $homestead.calendar.total_days value matches 1.. run scoreboard players set $homestead.calendar.total_days value 1
+execute unless score $homestead.total_days value matches 1.. run scoreboard players set $homestead.total_days value 1
+
 scoreboard objectives add homestead.day_title_eligible dummy
 
 scoreboard objectives add homestead.double_jump dummy

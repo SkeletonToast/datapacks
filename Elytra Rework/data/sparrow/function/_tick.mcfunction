@@ -4,6 +4,7 @@ execute as @a[scores={generic_a=0}] run function sparrow:off_ground
 execute as @a[scores={generic_a=1}] run function sparrow:on_ground
 
 # execute as @a[advancements={sparrow:elytra=true}] run attribute @s armor modifier remove sparrow.elytra.armor
+    # scrapped armor penalty
     # this is here so that it's still run even if the pack is uninstalled
 
 # uninstalled modifier
@@ -40,17 +41,22 @@ execute as @a[advancements={sparrow:elytra=true}] if items entity @s armor.chest
 
 # glide
 execute as @a[scores={sparrow.glide_time=0}] run attribute @s air_drag_modifier modifier remove sparrow.glide.air_drag_modifier
-execute as @a[scores={sparrow.glide_time=0}] run attribute @s step_height modifier remove sparrow.glide.step_height
 execute as @a[scores={sparrow.glide_time=0}] run attribute @s gravity modifier remove sparrow.glide.gravity
+execute as @a[scores={sparrow.glide_time=0}] run attribute @s step_height modifier remove sparrow.glide.step_height
 execute as @a[scores={sparrow.glide_time=0}] run attribute @s safe_fall_distance modifier remove sparrow.glide.safe_fall_distance
 
+function sparrow:interval {interval:10,run:"execute as @a[scores={sparrow.glide_time=1..,sparrow.dash_used=1..}] at @s anchored eyes run playsound minecraft:item.armor.equip_elytra player @a ^ ^ ^3 1 1"}
+function sparrow:interval {interval:10,run:"execute as @a[scores={sparrow.glide_time=1..,sparrow.dash_used=0}] at @s anchored eyes run playsound minecraft:item.armor.equip_elytra player @a ^ ^ ^1 1 1"}
+
 # maximum dash charges
-execute as @a[scores={sparrow.dash_cooldown=0,sparrow.on_ground=5..}] if score @s sparrow.dash_charges < @s sparrow.dash_charges_maximum run scoreboard players set @s sparrow.dash_charges 0
-execute as @a[scores={sparrow.dash_cooldown=0,sparrow.on_ground=1..}] if score @s sparrow.dash_charges >= @s sparrow.dash_charges_maximum run scoreboard players set @s sparrow.dash_charges 0
+scoreboard players set @a[scores={sparrow.dash_cooldown=0,sparrow.on_ground=1..}] sparrow.dash_charges 0
 scoreboard players set @a sparrow.dash_charges_maximum 2
 
 # launch strength reset
 scoreboard players set @a sparrow.launch_strength 8000
-# scoreboard players add @a[predicate=sparrow:is/descending] sparrow.launch_strength 1000
+scoreboard players set @a[scores={sparrow.on_ground=1..}] sparrow.glide_strength 600
+scoreboard players remove @a[scores={sparrow.glide_time=1..,sparrow.glide_strength=1..}] sparrow.glide_strength 1
+# execute as @a[scores={sparrow.glide_time=1..}] run function parse:simple {score:"sparrow.glide_time",function:"ss_lib:output_test"}
+# execute as @a[scores={sparrow.glide_time=1..}] run function parse:simple {score:sparrow.glide_strength,function:"ss_lib:output_test"}
 
 scoreboard players set @s InWater -1

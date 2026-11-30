@@ -158,6 +158,7 @@ funsies
 
 ## Library
 - test to see if "null" works as an invalid function, or if it will cause compilation errors
+    - works! probably still good practice to just have a null function
 
 - NEW PARSE FUNCTION!!!
     - lets you specify the amount of inputs, and will recur and output those one by one into the final function as "value1", "value2", etc.
@@ -166,6 +167,8 @@ funsies
         - until you find a use for this new function, probably just do that
 - have some equivalent function that lets you compute accurate attribute multipliers, instead of adding flat values
 
+- partition elixir statuses library
+- change elixir so that applications have specific ids, so that you can only clear a SPECIFIC application if you want
 - make interval function, that you run every tick, and will run your specified command if GameTime is on a certain interval
 - maybe overhaul to use return more
 - change all instances of return fail to return a success if applicable
@@ -213,10 +216,6 @@ funsies
             - have some sort of cool effect when you actually clear anything
         - enlightened - you gain xp at a much higher rate
             - echoes-exclusive: it increases your maximum xp cap
-        - deep wounds - prevents healing past the level of health you were at when you incurred deep wounds
-            - maybe higher amplifiers would prevent a greater deal of healing?
-            - alternatively, a monolevel version might just prevent healing. this honestly might be easier to deal with if you're not especially set on the idea of having higher amplifiers
-                - this would be pretty easy if you just cap your max health at whatever your current health value is
         - bounciness - makes you bouncy
         - slippery - gives you really low friction
         - something that gives you high air drag
@@ -246,10 +245,13 @@ NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to runni
 
 
 ## Major Changes
+**Elixir**
+- With the changes in this update, it is very important that the `ss_lib:_load` function is called BEFORE all instances of `elixir:custom/load_status`, `elixir:custom/load_status_max_amplifier`, and `elixir:custom/monolevel/load_status`. It must be called before all custom load status functions. Otherwise, the Elixir will not have the correct count of total statuses, which messes up calculations elsewhere.
+
 **Score Parse Module**
 - ALL FUNCTIONS HAVE BEEN RENAMED. This change is intended to make SPM more legible, more clear in its functionality, and generally better-organized. Summary:
     - Functions ending in "_with_macros" are now contained in their own `parse:macros/` directory, and no longer end with "_with_macros".
-    - I would imagine nobody was referencing them directly, but the "internal" functions have been partitioned as well, into `parse:internal/`.
+    - I would imagine nobody was referencing them directly, but the internal functions have been partitioned as well, into `parse:internal/`.
     - Functions no longer have "score" in their name. It's a bit redundant, and does nothing but make the function names longer. I am assuming that everybody who uses SPM knows that they're parsing a score.
     - `parse:score_unended` and sister functions have been renamed to follow the convention of `parse:simple`.
     - `parse:score` and sister functions have been renamed to follow the convention of `parse:complex`.
@@ -287,10 +289,21 @@ Phantom Player Parsing
     - `parse:phantom/append`
 - All of these functions take the same input parameters as their non-phantom counterparts, as well as `$(target)`. This is the "name" of the phantom player you want to draw from, for example, "`$moon_phase`".
 
+### Elixir
+**Please see the Major Changes section if you haven't already.**
+
+- Elixir now adds a single advancement, called "Where Am I? What Year Is It". This advancement is obtained by having ALL elixir statuses applied at the same time. This adjusts according to all statuses that are created through Elixir, so be aware that if you have multiple datapacks that add Elixir statuses, you will need to have all of them active to get the advancement.
+    - This only counts statuses that have been initialized in the current session, so it will adjust appropriately every time datapacks are reloaded.
+- An issue has been fixed, that was preventing `elixir:clear_all_statuses` from correctly functioning.
+- A few new statuses have been added: Deep Wounds, Immunity, and Occlusion (`deep_wounds`, `immunity`, and `occlusion`, all under the `elixir` source.) All three are monolevel statuses.
+    - Deep Wounds will prevent the affected entity from healing, from any source. It constantly reads their health, and if it has increased since the last tick, it will deal "true" (unavoidable) damage that brings them back down to their previous level of health.
+    - Immunity prevents the affected entity from having any statuses or potion effects active, positive or negative.
+    - Occlusion is like a more thorough Blindness effect, which almost fully covers the affected entity's screen.
+- At some point soon, all of these effects will be moved to their own datapack, which will also create in-game ways to acquire these effects. I want to 
+
 ### Execute Module
-SSL now has the Execute module, which is intended to expand on the vanilla capabilities of the /execute command, allowing for more complex command execution. It has four sub-modules:
+SSL now has the Execute module, which is intended to expand on the vanilla capabilities of the /execute command, allowing for more complex command execution. It has three sub-modules:
 - `execute:anchored/`
-- `execute:from/`
 - `execute:on/`
 - `execute:positioned/`
 
@@ -300,16 +313,13 @@ All functions take `$(run)` as an input parameter (along with others, dependent 
 Anchored
 - `execute:anchored/body` executes the specified command anchored at a position halfway between the executor's eyes, and feet.
 
-From
-- `execute:from/body` executes the specified command, rotated so that it matches the rotation of the executing player's body. This is different from just executing a function based on where the player is facing, because it is dependent upon which way the player's body is facing, not their head. This function only works on players.
-
 On
 - `execute:on/target` executes the specified command AS the player most recently damaged by the player executing the function.
 - `execute:on/targets` executes the specified command as ALL eligible players that have been damaged by the executor.
 - `execute:on/nonplayer/target` and `execute:on/nonplayer/targets` do the same, but ONLY target non-player entities.
     - The reason it's split up between player and nonplayer is that it's more performance-intensive to calculate the target if it's not a player.
 
-All of the "on" functions ONLY target entities that the executor has damaged in the last five seconds. This five-second limit is meant to help achieve parity with vanilla, as executing a command `on attacker` will only target entities that have attacked the executor in the last five seconds.
+Please note: all of the "on" functions ONLY target entities that the executor has damaged in the last five seconds. This five-second limit is meant to help achieve parity with vanilla, as executing a command `on attacker` will only target entities that have attacked the executor in the last five seconds.
 
 Positioned
 - `execute:positioned/over/floor` executes the function at the y-value just above the closest solid block below the executing position. In other words, it finds the "floor" of wherever it's being executed from and executes on top of it.
@@ -319,3 +329,7 @@ Positioned
 - The value of custom gamerules can now be changed by those with SSL permissions levels of 5 or higher.
     - This means that the ssl.permissions.level score now does have actually potentially dangerous effects if it's unregulated. By default, players never receive a permissions level score of any higher than 1, so if none of your datapacks change it, you should still be fine. Just MAKE SURE that it remains unchanged.
 - Fixed an issue where range-based gamerules were not being initialized with the correct default value. They now initialize the phantom player `$<source>.gamerule.<gamerule>`'s `value` score with the value specified by `$(default)` in `gamerule:custom/load`.
+
+### Other Changes
+- The Circle module (still in very early development) now counts individual nodes differently. Instead of starting with the highest-numbered node and counting backwards, it starts at 0 and counts up. This means that you can reference the `circle.node` score to cause unique behavior based on which node is being created.
+- The predicates `ss_lib:is/descending` and `ss_lib:is/rapidly_descending` have been updated to be more accurate.

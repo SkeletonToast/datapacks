@@ -17,6 +17,7 @@ scoreboard players set @s[scores={InWater=1..,sparrow.dash_used=0}] sparrow.dash
 execute unless score @s sparrow.dash_used matches 1..2 run scoreboard players set @s[scores={sparrow.on_ground=1..}] sparrow.dash_used -1
 scoreboard players add @s[scores={sparrow.dash_used=1..}] sparrow.dash_used 1
 
+scoreboard players set @s[scores={sparrow.glide_time=..-1},predicate=sparrow:input/sneak] sparrow.glide_time 0
 scoreboard players set @s[scores={sparrow.glide_time=1..},predicate=!sparrow:input/sneak] sparrow.glide_time -5
 execute as @s[gamemode=!spectator,scores={sparrow.on_ground=..0},predicate=sparrow:input/sneak] unless score @s sparrow.glide_time matches ..-1 run function sparrow:movement/glide
 execute as @s[gamemode=!spectator,scores={sparrow.on_ground=..0},predicate=!sparrow:input/sneak] if score @s sparrow.glide_time matches ..-1 run function sparrow:movement/glide

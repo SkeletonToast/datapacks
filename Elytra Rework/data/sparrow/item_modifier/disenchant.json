@@ -1,8 +1,8 @@
 {
   "type": "minecraft:set_enchantments",
   "enchantments": {
-    "sparrow:squall": 0,
-    "sparrow:tempest": 0
+    "sparrow:squall": -255,
+    "sparrow:tempest": -255
   },
   "add": true
 }

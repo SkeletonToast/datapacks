@@ -9,3 +9,5 @@ function gamerule:custom/load {source:homestead,gamerule:share_inventory_between
 
 function gamerule:custom/load {source:homestead,gamerule:month_length,default:56}
 function gamerule:custom/load {source:homestead,gamerule:year_length,default:7}
+
+function gamerule:custom/load {source:homestead,gamerule:experimental_features,default:false}

@@ -1,4 +1,5 @@
 scoreboard players add $homestead.calendar.total_days value 1
+scoreboard players add $homestead.total_days value 1
 function homestead:days/calendar
 
 title @a times 1t 60t 20t

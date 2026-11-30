@@ -23,12 +23,14 @@ execute if score $day_time value matches 23000 if entity @a[scores={Dimension=1}
 
 execute as @a run function homestead:statistics
 
+        execute unless score $homestead.gamerule.experimental_features true matches 1 run return fail
 # testing zone
     # double jump / vault - don't run if they're sparrow eligible
     # clear freeze
     scoreboard players set @a[scores={OnGround=1}] homestead.double_jump -1
     scoreboard players set @a[scores={homestead.double_jump=-1,OnGround=0},predicate=!ss_lib:input/jump] homestead.double_jump 0
-    execute as @a[scores={homestead.double_jump=0},predicate=ss_lib:input/jump,predicate=ss_lib:is/ascending] at @s anchored feet unless block ^ ^ ^0.5 #ss_lib:nonsolidblocks positioned ~ ~1 ~ if block ^ ^ ^0.5 #ss_lib:nonsolidblocks run scoreboard players set @a homestead.double_jump 1
+    # execute as @a[scores={homestead.double_jump=0},predicate=ss_lib:input/jump,predicate=ss_lib:is/ascending] at @s anchored feet rotated ~90 ~ unless block ^0.5 ^ ^ #ss_lib:nonsolidblocks positioned ~ ~1.2 ~ if block ^0.5 ^ ^ #ss_lib:nonsolidblocks run scoreboard players set @a homestead.double_jump 1
+    execute as @a[scores={homestead.double_jump=0},predicate=ss_lib:input/jump] at @s anchored feet rotated ~90 ~ unless block ^0.5 ^ ^ #ss_lib:nonsolidblocks positioned ~ ~1.2 ~ if block ^0.5 ^ ^ #ss_lib:nonsolidblocks run scoreboard players set @a homestead.double_jump 1
     # execute as @a[scores={homestead.double_jump=0},predicate=ss_lib:input/jump,predicate=ss_lib:is/ascending] run scoreboard players set @a homestead.double_jump 1
     execute as @a[scores={homestead.double_jump=1..}] unless items entity @s armor.chest elytra run function homestead:double_jump
     execute as @a[scores={homestead.double_jump=-1}] run attribute @s air_drag_modifier modifier remove double_jump.air_drag_modifier

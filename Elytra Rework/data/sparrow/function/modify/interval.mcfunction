@@ -1,2 +1,0 @@
-execute if score $sparrow.elytra.installed value matches ..0 as @a[advancements={sparrow:elytra=true},predicate=!sparrow:glider] run function sparrow:modify/unmodify {slot:armor.chest}
-execute unless score $sparrow.elytra.installed value matches ..0 as @a[advancements={sparrow:elytra=true},predicate=sparrow:glider] run function sparrow:modify/modify

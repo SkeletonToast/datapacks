@@ -2,9 +2,14 @@
 
 Modules to release individually
 - alchemy
-- recipes
+- recipes / cooking
 - calendar
 - pyres
+- familiars
+- cosmetics
+- nature
+    - temperature
+    - natural events
 
 Individual Modules
 - Homesteader

@@ -80,6 +80,7 @@ scoreboard players add @a[scores={TimeSinceRest=0}] SleepingTime 1
 scoreboard players set @a[scores={TimeSinceRest=1..}] SleepingTime 0
 
 scoreboard players add @a GameTime 1
+scoreboard players add $ssl.global GameTime 1
 scoreboard players add @a SoftGameTime 1
 
 # this can be used to remove aggro from any hostile mob.
