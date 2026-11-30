@@ -1,0 +1,1 @@
+scoreboard players set $sparrow.elytra.installed value -1

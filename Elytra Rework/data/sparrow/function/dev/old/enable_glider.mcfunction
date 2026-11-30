@@ -1,0 +1,1 @@
+$item modify entity @s $(slot) sparrow:enable_glider

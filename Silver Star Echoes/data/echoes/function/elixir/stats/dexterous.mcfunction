@@ -1,1 +1,1 @@
-scoreboard players operation @s Dexterity += @s sse.dexterous.amplifier
+scoreboard players operation @s Dexterity += @s elixir.generic.amplifier

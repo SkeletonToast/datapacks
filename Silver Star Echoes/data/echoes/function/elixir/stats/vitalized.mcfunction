@@ -1,1 +1,1 @@
-scoreboard players operation @s Vitality += @s sse.vitalized.amplifier
+scoreboard players operation @s Vitality += @s elixir.generic.amplifier

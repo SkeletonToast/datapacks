@@ -1,13 +1,24 @@
+scoreboard players set @a generic_a 0
+scoreboard players set @a[nbt={OnGround:1b}] generic_a 1
+execute as @a[scores={generic_a=0}] run function sparrow:off_ground
+execute as @a[scores={generic_a=1}] run function sparrow:on_ground
+
+execute as @a[advancements={sparrow:elytra=true}] run attribute @s armor modifier remove sparrow.elytra.armor
+    # this is here so that it's still run even if the pack is uninstalled
+
+# uninstalled modifier
+execute if score $sparrow.elytra.installed value matches ..0 as @a[scores={sparrow.on_ground=-1},advancements={sparrow:elytra=true},predicate=!sparrow:glider] run function sparrow:modify/unmodify {slot:armor.chest}
+
+# if installed
+execute if score $sparrow.elytra.installed value matches ..0 run return fail
 function sparrow:in_water
 
 scoreboard players set @a sparrow.is_dashing 0
 
 scoreboard players add $sparrow.schedule value 1
 
-scoreboard players add @a sparrow.on_ground 1
-scoreboard players set @a[nbt={OnGround:0b}] sparrow.on_ground 0
-
-execute as @a[advancements={sparrow:elytra=true},predicate=sparrow:trigger] run function sparrow:modify_item
+execute as @a[scores={sparrow.on_ground=-1},advancements={sparrow:elytra=true},predicate=sparrow:glider] run function sparrow:modify/modify {slot:armor.chest}
+execute as @a[scores={sparrow.on_ground=1},advancements={sparrow:elytra=true},predicate=sparrow:glider] run function sparrow:modify/modify {slot:armor.chest}
 
 # dash particles
 execute as @a[gamemode=!spectator,scores={sparrow.dash_cooldown=1..}] at @s run particle small_gust ~ ~ ~ 0.2 0.2 0.2 0 3 normal @a[distance=.1..]
@@ -25,7 +36,7 @@ execute as @a[scores={sparrow.dash_cooldown=1..,Food=20}] run function sparrow:i
 # execute as @a if score @s sparrow.dash_charges >= @s sparrow.dash_charges_maximum run attribute @s friction_modifier modifier remove sparrow.dash.friction_modifier
 
 # actual movement file
-execute as @a if items entity @s armor.chest elytra run function sparrow:movement
+execute as @a[advancements={sparrow:elytra=true}] if items entity @s armor.chest elytra run function sparrow:elytra
 
 # maximum dash charges
 execute as @a[scores={sparrow.dash_cooldown=0,sparrow.on_ground=10..}] if score @s sparrow.dash_charges < @s sparrow.dash_charges_maximum run scoreboard players set @s sparrow.dash_charges 0

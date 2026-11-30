@@ -1,1 +1,1 @@
-scoreboard players operation @s Mind += @s sse.mindful.amplifier
+scoreboard players operation @s Mind += @s elixir.generic.amplifier

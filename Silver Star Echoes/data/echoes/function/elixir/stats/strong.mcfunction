@@ -1,1 +1,1 @@
-scoreboard players operation @s Strength += @s sse.strong.amplifier
+scoreboard players operation @s Strength += @s elixir.generic.amplifier

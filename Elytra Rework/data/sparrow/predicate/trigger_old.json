@@ -24,13 +24,6 @@
       "type": "minecraft:entity_properties",
       "entity": "this",
       "predicate": {
-        "minecraft:nbt": "{FallFlying:1b}"
-      }
-    },
-    {
-      "type": "minecraft:entity_properties",
-      "entity": "this",
-      "predicate": {
         "minecraft:equipment": {
           "chest": {
             "items": "minecraft:elytra"

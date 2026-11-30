@@ -1,1 +1,1 @@
-scoreboard players operation @s Soul += @s sse.soulful.amplifier
+scoreboard players operation @s Soul += @s elixir.generic.amplifier

@@ -1,0 +1,1 @@
+scoreboard players set @s sparrow.dash_cooldown 0

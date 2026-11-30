@@ -1,1 +1,1 @@
-scoreboard players operation @s Tact += @s sse.tactful.amplifier
+scoreboard players operation @s Tact += @s elixir.generic.amplifier

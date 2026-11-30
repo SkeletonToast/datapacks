@@ -1,0 +1,1 @@
+$item modify entity @s $(slot) sparrow:reduce_armor
