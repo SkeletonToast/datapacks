@@ -5,7 +5,6 @@ scoreboard objectives add sparrow.dash_used dummy
 scoreboard objectives add sparrow.dash_cooldown dummy
 scoreboard objectives add sparrow.dash_charges dummy
 scoreboard objectives add sparrow.dash_charges_maximum dummy
-scoreboard objectives add sparrow.glide_time dummy
 
 scoreboard objectives add sparrow.is_dashing dummy
 

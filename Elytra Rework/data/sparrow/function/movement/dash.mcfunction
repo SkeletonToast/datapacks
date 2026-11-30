@@ -10,6 +10,8 @@ execute if score @s InWater matches 1.. run return fail
 scoreboard players add @s sparrow.dash_charges 1
 execute if score @s sparrow.dash_charges < @s sparrow.dash_charges_maximum run scoreboard players set @s generic_a 500
 execute if score @s sparrow.dash_charges < @s sparrow.dash_charges_maximum run scoreboard players operation @s generic_a *= @s sparrow.dash_charges
+execute if score @s sparrow.dash_charges < @s sparrow.dash_charges_maximum run scoreboard players remove @s generic_a 500
+    # my lazy way to scale down by 1 effective charge
 execute if score @s sparrow.dash_charges < @s sparrow.dash_charges_maximum run scoreboard players operation @s sparrow.launch_strength -= @s generic_a
 
 # checking durability, if elytra is broken it terminates
@@ -17,9 +19,6 @@ function sparrow:durability/main {value:2}
 execute if score @s sparrow.durability matches ..0 run return fail
 
 function sparrow:api/dash
-
-scoreboard players set @s sparrow.glide_time -10
-function sparrow:movement/glide
 
 scoreboard players set @s sparrow.dash_buffer 0
 
