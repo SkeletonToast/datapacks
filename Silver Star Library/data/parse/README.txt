@@ -1,4 +1,5 @@
 Thanks for downloading Score Parse Module! A short guide is below.
+This document might be outdated. Please refer to the GitHub breakdown for up-to-date information.
 
 Questions & Comments:
 Discord (Best for contacting me): @skeleton.toast

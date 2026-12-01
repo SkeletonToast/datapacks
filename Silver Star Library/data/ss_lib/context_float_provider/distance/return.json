@@ -1,0 +1,49 @@
+{
+    "type": "minecraft:sqrt",
+    "input": {
+        "type": "minecraft:add",
+        "inputs": [
+            {
+                "type": "minecraft:pow",
+                "base": {
+                    "type": "minecraft:storage",
+                    "storage": "ss_lib:distance",
+                    "path": "z"
+                },
+                "exponent": {
+                    "type": "minecraft:constant",
+                    "value": 2
+                }
+            },
+            {
+                "type": "minecraft:add",
+                "inputs": [
+                    {
+                        "type": "minecraft:pow",
+                        "base": {
+                            "type": "minecraft:storage",
+                            "storage": "ss_lib:distance",
+                            "path": "y"
+                        },
+                        "exponent": {
+                            "type": "minecraft:constant",
+                            "value": 2
+                        }
+                    },
+                    {
+                        "type": "minecraft:pow",
+                        "base": {
+                            "type": "minecraft:storage",
+                            "storage": "ss_lib:distance",
+                            "path": "x"
+                        },
+                        "exponent": {
+                            "type": "minecraft:constant",
+                            "value": 2
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

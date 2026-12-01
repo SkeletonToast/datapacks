@@ -1,0 +1,13 @@
+{
+    "type": "div",
+    "left": {
+        "type": "storage",
+        "storage": "ss_lib:distance",
+        "path": "input"
+    },
+    "right": {
+        "type": "storage",
+        "storage": "ss_lib:distance",
+        "path": "scale"
+    }
+}

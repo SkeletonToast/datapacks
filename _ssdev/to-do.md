@@ -157,6 +157,8 @@ funsies
                 - no idea if it would actually be any more efficient but it might look slightly cleaner? who knows
 
 ## Library
+- holy shit??? environment attribute number providers???? that's fucking huge are you kidding me
+
 - test to see if "null" works as an invalid function, or if it will cause compilation errors
     - works! probably still good practice to just have a null function
 
@@ -242,7 +244,8 @@ NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to runni
 - elixir advancement added
 - update to gamerule defaults
 - changes to descending predicates (changed min vertical speed to max)
-
+- interval functions
+- distance function
 
 ## Major Changes
 **Elixir**
@@ -265,6 +268,34 @@ NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to runni
     - `parse:score_increment` -> `parse:internal/increment`
     - `parse:score_recur` -> `parse:internal/recur`
 - The old functions are no longer supported, but will be included in THIS PATCH ONLY in order to facilitate a smooth transition. This means, they're still in the code, they will just be removed next patch.
+
+**Fetch Functions**
+- `ss_lib:fetch/coordinates` now assigns the xcoord, ycoord, and zcoord scores.
+- `ss_lib:fetch/coordinates_precise` has been added, which assigns the xcoord_precise, ycoord_precise, and zcoord_precise scores.
+    - It takes an extra input: `$(scale)`, which is the scale of the scores.
+
+### New Functions
+This update adds a few new functions, namely:
+    - `ss_lib:distance`
+    - `ss_lib:interval/global`
+    - `ss_lib:interval/entity`
+    - `ss_lib:interval/score`
+
+**Distance**
+`ss_lib:distance` is used to calculate and return the distance between two entities. It takes only two inputs: `$(target)` and `$(scale)`. The executing entity is assumed to be one of the two entities (since the function returns, so it's pretty easy to just execute this function as some entity), and `$(target)` is a selector for the SINGLE entity that is targeted by this function. It must only select on single entity.
+
+As for `$(scale)`, it's a float representing the scale at which the coordinates are fetched. It is important to note that this behaves slightly differently than it might appear. This value is used as the scale when fetching the targets' coordinate scores, but it is then used as a DIVISOR for the remainder of calculations. For example, a `$(scale)` of 100 will fetch the scores at a 100x scale, but the returned value will be at (1/100)x scale.
+
+I don't often actually return values from functions, so have fun with this one. The returned value exists as output, which can be captured by `execute store` or similar commands.
+
+**Interval**
+All `ss_lib:interval/...` functions take two input parameters: `$(interval)` and `$(run)`. `$(interval)` is an integer representing the amount of ticks between intervals, for example, a value of 20 would trigger the specified command on every 20 tick interval. `$(run)` is, of course, the command to be run on these intervals.
+
+`ss_lib:interval/global` performs a command ONLY if it falls on a certain global tick interval. For example, an `$(interval)` of 40 would only run the function if the global tick timer was on a 40 tick interval, that is to say, it is a multiple of 40.
+
+`ss_lib:interval/entity` does the same thing, but based on the Age score of the executing entity.
+
+`ss_lib:interval/score` does the same basic thing, of course, but this function lets you reference any score for any entity. It takes two additional input parameters: `$(target)` and `$(score)`. `$(target)$` is a selector, `$(score)` is a scoreboard objective. This is the value that's used for the interval check.
 
 ### Score Parse Module
 **Please see the Major Changes section if you haven't already.**
