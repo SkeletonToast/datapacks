@@ -59,4 +59,4 @@ scoreboard players remove @a[scores={sparrow.glide_time=1..,sparrow.glide_streng
 # execute as @a[scores={sparrow.glide_time=1..}] run function parse:simple {score:"sparrow.glide_time",function:"ss_lib:output_test"}
 # execute as @a[scores={sparrow.glide_time=1..}] run function parse:simple {score:sparrow.glide_strength,function:"ss_lib:output_test"}
 
-scoreboard players set @s InWater -1
+scoreboard players set @a InWater -1

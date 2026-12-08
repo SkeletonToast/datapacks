@@ -11,6 +11,91 @@ Elytra Nerf
     - Also decreases damage from back attacks?
         - Maybe make an enchantment for this
 
+## Elixir+
+Vanilla Effects
+- Absorption
+- Bad Luck
+- Bad Omen
+- Blindness
+- Breath of the Nautilus
+- Conduit Power
+- Darkness
+- Dolphin's Grace
+- Fire Resistance
+- Freezing
+- Glowing
+- Haste
+- Health Boost
+- Hero of the Village
+- Hunger
+- Infested
+- Instant Damage
+- Instant Health
+- Invisibility
+- Jump Boost
+- Levitation
+- Luck
+- Mining Fatigue
+- Nausea
+- Night Vision
+- Oozing
+- Poison
+- Raid Omen
+- Regeneration
+- Resistance
+- Saturation
+- Slowness
+- Slow Falling
+- Speed
+- Strength
+- Trial Omen
+- Water Breathing
+- Weakness
+- Weaving
+- Wind Charged
+- Wither
+
+New Effects - Move over all new effects from Elixir
+- disorientation
+    - jesus fucking christ
+- bleeding
+    - rework this one a lil bit
+- frenzied
+- unnerved / frightened / terrified
+- hesitant
+- hobbled
+- incendiary (monolevel)
+- invigorated
+- rooted / webbed (monolevel)
+    - you could just have a unified "stuck" function and then pass the particle macro to the function with each of the individual status definitions
+- tormented
+- ideas for new statuses
+    - curserot - some kind of wither-esque effect? honestly maybe just rename wither to curserot at that point
+    - blossoming - you spread flowers and mushrooms around you (monolevel)
+        - could just be cosmetic, but maybe also heals you? or heals others around you?
+    - immunity - you're cleared of all potion effects (monolevel) DONE
+        - this is possible now! you just have to clear all vanilla effects, and apply the elixir.clear_statuses tag, which will clear everything else
+        - have some sort of cool effect when you actually clear anything
+    - enlightened - you gain xp at a much higher rate
+        - echoes-exclusive: it increases your maximum xp cap
+    - bounciness - makes you bouncy
+    - slippery - gives you really low friction
+    - something that gives you high air drag
+
+Add new status clearing items
+- bezoars? salves? poultices?
+  - Milky bezoar: clears all positive statuses
+
+Add new ways to apply statuses to others
+- Enchantments?
+  - Flash Freeze: inflicts freezing effect
+  - Whispering: Causes fear buildup
+  - Laceration / Bloodletter: Causes bleeding
+  - Frenzy: Change so that it causes frenzy buildup on user and victim
+
+Other General Changes
+- Milk no longer clears effects or statuses
+
 ## Talisman
 - Maybe rework talisman so that it also takes inputs for a source, and make it more compatible with any other datapack?
     - set it to use storage instead of a score
@@ -162,15 +247,24 @@ funsies
 - test to see if "null" works as an invalid function, or if it will cause compilation errors
     - works! probably still good practice to just have a null function
 
+- Elixir changes
+  - partition elixir statuses library - move it into elixir+
+  - change elixir so that applications have specific ids, so that you can only clear a SPECIFIC application if you want
+  - maybe change it so that specific statuses can be "built up", for example in ds?
+    - you could just run a separate function along with the original custom status function, and that would just automatically apply it / increase the amplifier when the player surpassed a certain amount of buildup
+  - maybe partition all the advanced status configurations into a separate config file that you can just run once, so that you don't have like eleven different parameters for the status load function
+    - monolevel/polylevel
+    - max amplifier, if polylevel
+      - alternatively, just say that functions with a maximum amplifier of 1 are monolevel. would be easier
+    - positive/negative/neutral (whether the status is helpful or unhelpful)
+    - player-exclusive?
+
 - NEW PARSE FUNCTION!!!
     - lets you specify the amount of inputs, and will recur and output those one by one into the final function as "value1", "value2", etc.
     - the input of amount of inputs will recur upon itself and append
     - or. i mean. if it's unended you could just assign scores to data storage and run the function with that. but that wouldn't let you use macros super easily
         - until you find a use for this new function, probably just do that
 - have some equivalent function that lets you compute accurate attribute multipliers, instead of adding flat values
-
-- partition elixir statuses library
-- change elixir so that applications have specific ids, so that you can only clear a SPECIFIC application if you want
 - make interval function, that you run every tick, and will run your specified command if GameTime is on a certain interval
 - maybe overhaul to use return more
 - change all instances of return fail to return a success if applicable
@@ -191,38 +285,6 @@ funsies
     - this is really just so that it's easier to distribute datapacks like Homesteader without installing SSL as well
         - just remember that all datapacks have dependency functions now, so if you don't have SSL installed, it's really easy to figure out how to do it. it literally links you to the download page if you try to run any other pack without SSL
         - you can probably also just set it so that downloading a version downloads that version and its dependencies, and you just drop them both in datapacks
-- REMAKE STATUSES IN ELIXIR
-    - disorientation
-        - jesus fucking christ
-    - bleeding
-        - rework this one a lil bit
-    - frenzied
-    - unnerved / frightened / terrified
-    - hesitant
-    - hobbled
-    - incendiary (monolevel)
-    - invigorated
-    - rooted / webbed (monolevel)
-        - you could just have a unified "stuck" function and then pass the particle macro to the function with each of the individual status definitions
-    - tormented
-    - wet is not needed. status covers that still
-        - could move it over and just make it monolevel!
-        - i would say avoid this, because it's really not a potion effect. it's kind of just a non-potion status. if you moved it over, it means that "clearing" statuses would also dry you off, which might be cool if wet every does anything more than cosmetics, but until then just keep it as is
-        - plus, then it would be more annoying to cleanly apply.
-    - ideas for new statuses
-        - curserot - some kind of wither-esque effect? honestly maybe just rename wither to curserot at that point
-        - blossoming - you spread flowers and mushrooms around you (monolevel)
-            - could just be cosmetic, but maybe also heals you? or heals others around you?
-        - immunity - you're cleared of all potion effects (monolevel) DONE
-            - this is possible now! you just have to clear all vanilla effects, and apply the elixir.clear_statuses tag, which will clear everything else
-            - have some sort of cool effect when you actually clear anything
-        - enlightened - you gain xp at a much higher rate
-            - echoes-exclusive: it increases your maximum xp cap
-        - bounciness - makes you bouncy
-        - slippery - gives you really low friction
-        - something that gives you high air drag
-- maybe add functionality to elixir to let you have status "buildup"? souls-style?
-    - you could just run a separate function along with the original custom status function, and that would just automatically apply it / increase the amplifier when the player surpassed a certain amount of buildup
 - Circle calculation module
 - Collisions obv
 - more math functions that just use the built in storage math functions, but for scores
