@@ -43,7 +43,7 @@ execute as @a[advancements={sparrow:elytra=true}] if items entity @s armor.chest
 execute as @a[scores={sparrow.glide_time=0}] run attribute @s air_drag_modifier modifier remove sparrow.glide.air_drag_modifier
 execute as @a[scores={sparrow.glide_time=0}] run attribute @s gravity modifier remove sparrow.glide.gravity
 execute as @a[scores={sparrow.glide_time=0}] run attribute @s step_height modifier remove sparrow.glide.step_height
-execute as @a[scores={sparrow.glide_time=0}] run attribute @s safe_fall_distance modifier remove sparrow.glide.safe_fall_distance
+execute as @a[scores={sparrow.glide_time=0}] run attribute @s fall_damage_multiplier modifier remove sparrow.glide.fall_damage_multiplier
 
 function sparrow:interval {interval:10,run:"execute as @a[scores={sparrow.glide_time=1..,sparrow.dash_used=1..}] at @s anchored eyes run playsound minecraft:item.armor.equip_elytra player @a ^ ^ ^3 1 1"}
 function sparrow:interval {interval:10,run:"execute as @a[scores={sparrow.glide_time=1..,sparrow.dash_used=0}] at @s anchored eyes run playsound minecraft:item.armor.equip_elytra player @a ^ ^ ^1 1 1"}
