@@ -1,6 +1,9 @@
 # dependency failures
 execute unless data storage silver_star_library installed run return fail
 
+# ssid tracking
+function ssid:api/track_data {namespace:homestead,path:data}
+
 # gamerules
 function homestead:gamerule/_tick
 

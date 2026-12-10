@@ -42,3 +42,6 @@ tag @a[scores={attack_particle_timer=0}] remove attack_particle_timer
 # gamerule query
 scoreboard players enable @a[scores={ssl.gamerule.query=1..}] ssl.gamerule.query
 execute as @a[scores={ssl.gamerule.query=1..}] run trigger ssl.gamerule.query set 0
+
+# tracked ssid reset
+execute as @a unless score @s ssid = @s ssid.tracked run scoreboard players operation @s ssid.tracked = @s ssid

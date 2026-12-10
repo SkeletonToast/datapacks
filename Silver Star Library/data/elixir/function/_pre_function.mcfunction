@@ -3,3 +3,6 @@ execute if score $elixir.total_statuses value > $elixir.total_statuses elixir.to
 
 execute if score $elixir.gamerule.milk_clear_statuses true matches 1 run function elixir:clear_all_statuses
 scoreboard players set @a[scores={elixir.drink_milk=1..}] elixir.drink_milk 0
+
+# ssid tracking
+function ssid:api/track_data {namespace:elixir,path:data}

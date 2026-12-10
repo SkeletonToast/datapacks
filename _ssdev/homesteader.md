@@ -177,6 +177,9 @@ Portal stones - option 3
 - you can only do this with two linked stones. this means that stones are useful, but if you have a huge party, you can't carry stones for everyone. you have to be a little tactical about whose stone you personally carry
 - either stones would be linked stone-to-stone, or player-to-player, and you could just use any stone.
 
+Final Decision
+- Going mainly with option 2.
+
 ## Homesteader gamerules
 - light_campfires_when_placed
     - default: yes?

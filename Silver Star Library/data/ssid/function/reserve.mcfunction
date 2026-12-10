@@ -1,2 +1,4 @@
-$execute unless score $ssid_verify_$(ssid) ssid matches $(ssid) run scoreboard players set $(player) ssid $(ssid)
-$scoreboard players set $ssid_verify_$(ssid) ssid $(ssid)
+$execute if data storage ssid:$(value) data run return fail
+$scoreboard players set $(player) ssid $(value)
+$function ssid:internal/initialize_storage {value:$(value)}
+$scoreboard players set $ssid_verify_$(value) ssid $(value)

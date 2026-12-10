@@ -10,6 +10,6 @@ scoreboard players add $homestead.calendar.year value 1
 # month 2: river moon / Garta
 # month 3: moss moon / Moric
 # month 4: water moon / Mea
-# month 5: leaf moon / Loef
+# month 5: leaf moon / Laefe
 # month 6: hearth moon / Deceris
 # month 7: umbral moon / Umbra

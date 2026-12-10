@@ -22,8 +22,8 @@ gamerule players_sleeping_percentage 101
 gamerule keep_inventory true
 
 # calendar stuff
-execute unless score $homestead.calendar.total_days value matches 465028.. run scoreboard players set $homestead.calendar.total_days value 465028
-# 3/6/1205: 472084
+execute unless score $homestead.calendar.total_days value matches 465029.. run scoreboard players set $homestead.calendar.total_days value 465029
+# 3/6/1187: 465029
 function gamerule:set_range {source:homestead,gamerule:month_length,value:56}
 function gamerule:set_range {source:homestead,gamerule:year_length,value:7}
 

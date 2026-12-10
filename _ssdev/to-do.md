@@ -142,8 +142,8 @@ Changes
 - look for opportunities to move things to post functions
     - as a general rule: things should be in post function if they do not affect other parts of the datapack. if any sort of attribute or anything is applied, and it doesn't feed into something else, put the whole calculation into post function
     - think of proficiency
-- figure out what to do to replace elytra
 - figure out a system for oath relations / rallying
+- finish oath effects
 - rename items
     - rename cocoa beans to something else
     - rename mending to frail mending or something
@@ -153,10 +153,8 @@ Changes
 - finish the creaking changes you were working on once upon a time
 - FINISH NEW ELIXIR EFFECTS
     - honeyed: slows you if you aren't an Ardent, increases healing if you are
-- RADIATION!!!
 - have some sort of settings menu where you can more easily trigger things without having to know the variable names
     - also add in a way to change your aegis theme thru there
-- finish oath effects
 - why doesn't aegis self visibility work when it's disabled?
     - FIXED KIND OF: aegis nodes now only render if you're more than a certain distance away
         - this does have the side effect of also not rendering for other people who are very near to you
@@ -298,6 +296,15 @@ NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to runni
     Another note: It seems to be something with the nodes. Running multiple instances of circle draw doesn't give any error unless the node counts are DIFFERENT. maybe the nodes are just not getting cleared between instances?
 
 ## Library Update
+- ssid now creates storage location
+- ssids 0-999 are now reserved when using ssid:request, not just 0-99
+  - this is bypassed if the requesting entity has ssl permissions of 5 or higher
+- NEED TO CHANGE ALL SSID MACROS TO VALUE
+- if somebody with a pre-existing SSID executes ssid:request, and it succeeds, it will now reset the pre-existing SSID and copy over all data (from SSID itself, at least)
+- changed elixir to use data path header
+  - all elixir data is now tracked and will be copied over to new ssids
+  - YOU MUST INCLUDE THE ssid:api/track_data FUNCTION FOR THIS TO BE TRUE!!!
+- please note: ssid:request should be executed by individuals, so it'll most likely only be invoked through the in-game text box, but ssid:reserve should be executed in the datapack itself, as a way to auto-reserve ssids for datapack creator(s) and friends
 - execute module (not done yet)
     - target urid
     - positioned_range gamerule
@@ -311,7 +318,7 @@ NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to runni
 
 ## Major Changes
 **Elixir**
-- With the changes in this update, it is very important that the `ss_lib:_load` function is called BEFORE all instances of `elixir:custom/load_status`, `elixir:custom/load_status_max_amplifier`, and `elixir:custom/monolevel/load_status`. It must be called before all custom load status functions. Otherwise, the Elixir will not have the correct count of total statuses, which messes up calculations elsewhere.
+- With the changes in this update, it is very important that the `ss_lib:_load` function is called BEFORE all instances of `elixir:custom/load_status`, `elixir:custom/load_status_max_amplifier`, and `elixir:custom/monolevel/load_status`. It must be called before all custom load status functions. Otherwise, Elixir will not have the correct count of total statuses, which messes up calculations elsewhere.
 
 **Score Parse Module**
 - ALL FUNCTIONS HAVE BEEN RENAMED. This change is intended to make SPM more legible, more clear in its functionality, and generally better-organized. Summary:

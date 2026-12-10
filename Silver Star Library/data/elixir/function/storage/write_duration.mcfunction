@@ -1,1 +1,1 @@
-$data modify storage elixir:$(ssid) $(source).$(status).$(stack).duration set value $(value)
+$data modify storage elixir:$(ssid) data.$(source).$(status).$(stack).duration set value $(value)

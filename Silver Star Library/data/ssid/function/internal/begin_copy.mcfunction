@@ -1,0 +1,1 @@
+$function parse:macros/simple {score:ssid,function:"ssid:copy_data",macros:"origin:$(value),namespace:$(namespace),path:$(path)"}

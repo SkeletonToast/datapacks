@@ -6,8 +6,8 @@
 
 scoreboard players set @s elixir.storage.current_amplifier -1
 scoreboard players set @s elixir.storage.current_duration 0
-$execute store result score @s[scores={$(source).$(status).duration=1..}] elixir.storage.current_amplifier run data get storage elixir:$(ssid) $(source).$(status).$(value).amplifier
-$execute store result score @s[scores={$(source).$(status).duration=1..}] elixir.storage.current_duration run data get storage elixir:$(ssid) $(source).$(status).$(value).duration
+$execute store result score @s[scores={$(source).$(status).duration=1..}] elixir.storage.current_amplifier run data get storage elixir:$(ssid) data.$(source).$(status).$(value).amplifier
+$execute store result score @s[scores={$(source).$(status).duration=1..}] elixir.storage.current_duration run data get storage elixir:$(ssid) data.$(source).$(status).$(value).duration
 
 # failure conditions
     execute if score @s elixir.storage.stored_duration matches ..0 run return fail
@@ -25,9 +25,9 @@ $execute if score @s elixir.storage.current_amplifier < @s elixir.storage.stored
 
 # edge case - changing current duration
 $execute if score @s elixir.storage.stored_amplifier >= @s elixir.storage.current_amplifier if score @s elixir.storage.current_duration < @s elixir.storage.stored_duration run \
-    data modify storage elixir:$(ssid) $(source).$(status).$(value).amplifier set from storage elixir:$(ssid) $(source).$(status).stored.amplifier
+    data modify storage elixir:$(ssid) data.$(source).$(status).$(value).amplifier set from storage elixir:$(ssid) data.$(source).$(status).stored.amplifier
 $execute if score @s elixir.storage.stored_amplifier >= @s elixir.storage.current_amplifier if score @s elixir.storage.current_duration < @s elixir.storage.stored_duration run \
-    data modify storage elixir:$(ssid) $(source).$(status).$(value).duration set from storage elixir:$(ssid) $(source).$(status).stored.duration
+    data modify storage elixir:$(ssid) data.$(source).$(status).$(value).duration set from storage elixir:$(ssid) data.$(source).$(status).stored.duration
 execute if score @s elixir.storage.stored_amplifier >= @s elixir.storage.current_amplifier if score @s elixir.storage.current_duration < @s elixir.storage.stored_duration run return fail
     # bandaid fix for just rewriting the current duration, so that it doesn't continuously duplicate and assign to every empty memory location
 

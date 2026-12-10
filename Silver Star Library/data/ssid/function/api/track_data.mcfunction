@@ -1,0 +1,1 @@
+$execute unless score @s ssid.tracked = @s ssid run function ssid:api/copy_data {namespace:"$(namespace)",path:"$(path)"}
