@@ -31,7 +31,7 @@ function echoes:scheduled/10t
 function echoes:scheduled/20t
 function echoes:scheduled/40t
 function echoes:scheduled/10s
-function echoes:scheduled/heartbeat
+# function echoes:scheduled/heartbeat
 
 scoreboard objectives add luck_chance dummy
 

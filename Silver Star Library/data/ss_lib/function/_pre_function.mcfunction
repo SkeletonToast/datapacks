@@ -45,8 +45,8 @@ scoreboard players set @a FallFlying -1
 
 scoreboard players set @a InWater -1
     # Most of these scores are set to -1. OnGround and FallFlying are untouched because, by default, they're run every tick.
-    # See ss_lib:fetch_configuration (linked below) to change this.
-        # Be aware: If any other Silver Star datapacks are installed, they will likely lose some functionality if anything in fetch_configuration is changed.
+    # See ss_lib:internal/fetch_configuration (linked below) to change this.
+        # Be aware: If any other Silver Star datapacks are installed, they will likely lose some functionality if anything in internal/fetch_configuration is changed.
 
 # fire
 scoreboard players set @a Fire -1
@@ -55,7 +55,7 @@ scoreboard players set @a Fire -1
     # fetch/fire might be run more than once if the entity has a value of -1.
 
 # fetch functions
-function ss_lib:fetch_configuration
+function ss_lib:internal/fetch_configuration
 
 execute as @a[scores={SneakTime=1..}] unless entity @s[predicate=ss_lib:is/sneaking] run scoreboard players set @s SneakTime 0
 

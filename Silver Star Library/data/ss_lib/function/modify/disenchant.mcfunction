@@ -1,1 +1,2 @@
-$item modify entity @s weapon.mainhand {"type":"minecraft:set_enchantments","enchantments":{"$(enchantment)":-255},"add":true}
+item modify entity @s weapon.mainhand {type:"minecraft:set_components",components:{"!minecraft:enchantments":{}}}
+item modify entity @s weapon.mainhand {type:"minecraft:set_components",components:{"minecraft:enchantments":{}}}

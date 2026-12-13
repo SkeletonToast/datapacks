@@ -11,6 +11,21 @@ Elytra Nerf
     - Also decreases damage from back attacks?
         - Maybe make an enchantment for this
 
+## Elytra Rework
+- directional dashing
+- fixed gliding attributes bug
+- no longer triggers while flying in creative
+- gliding with jump key
+- cooldown reduced
+- investigate why gravity doesn't apply correctly when jump and crouch are held?
+    - also investigate why i have like three different gravity applications
+
+## Elytra Rework Version 1.1
+Thank you for downloading Elytra Rework! This version brings a few new features, and a few bug fixes.
+
+### Directional Dashing
+Players can now directionally air-dash with Elytra. Now, instead of only being able to dash forward, players can dash
+
 ## Elixir+
 Vanilla Effects
 - Absorption
@@ -299,12 +314,12 @@ NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to runni
 - ssid now creates storage location
 - ssids 0-999 are now reserved when using ssid:request, not just 0-99
   - this is bypassed if the requesting entity has ssl permissions of 5 or higher
-- NEED TO CHANGE ALL SSID MACROS TO VALUE
+- introduction of track_data function
 - if somebody with a pre-existing SSID executes ssid:request, and it succeeds, it will now reset the pre-existing SSID and copy over all data (from SSID itself, at least)
 - changed elixir to use data path header
   - all elixir data is now tracked and will be copied over to new ssids
-  - YOU MUST INCLUDE THE ssid:api/track_data FUNCTION FOR THIS TO BE TRUE!!!
 - please note: ssid:request should be executed by individuals, so it'll most likely only be invoked through the in-game text box, but ssid:reserve should be executed in the datapack itself, as a way to auto-reserve ssids for datapack creator(s) and friends
+- new ssid api functions, renamed functions
 - execute module (not done yet)
     - target urid
     - positioned_range gamerule
@@ -364,7 +379,7 @@ All `ss_lib:interval/...` functions take two input parameters: `$(interval)` and
 
 `ss_lib:interval/entity` does the same thing, but based on the Age score of the executing entity.
 
-`ss_lib:interval/score` does the same basic thing, of course, but this function lets you reference any score for any entity. It takes two additional input parameters: `$(target)` and `$(score)`. `$(target)$` is a selector, `$(score)` is a scoreboard objective. This is the value that's used for the interval check.
+`ss_lib:interval/score` does the same basic thing, of course, but this function lets you reference any score for any entity. It takes two additional input parameters: `$(target)` and `$(score)`. `$(target)` is a selector, `$(score)` is a scoreboard objective. This is the value that's used for the interval check.
 
 ### Score Parse Module
 **Please see the Major Changes section if you haven't already.**
@@ -392,14 +407,24 @@ Phantom Player Parsing
 ### Elixir
 **Please see the Major Changes section if you haven't already.**
 
-- Elixir now adds a single advancement, called "Where Am I? What Year Is It". This advancement is obtained by having ALL elixir statuses applied at the same time. This adjusts according to all statuses that are created through Elixir, so be aware that if you have multiple datapacks that add Elixir statuses, you will need to have all of them active to get the advancement.
+- Elixir now adds a single advancement, called "Where The Hell Am I". This advancement is obtained by having ALL elixir statuses applied at the same time. This adjusts according to all statuses that are created through Elixir, so be aware that if you have multiple datapacks that add Elixir statuses, you will need to have all of them active to get the advancement.
     - This only counts statuses that have been initialized in the current session, so it will adjust appropriately every time datapacks are reloaded.
+- Elixir data storage now uses the "data" prefix, so that it's easier to select all data. This means that, previously, data would be stored under, for example, `elixir:12345 elixir.lightweight.1.amplifier`. It is now stored under `elixir:12345 data.elixir.lightweight.1.amplifier`.
 - An issue has been fixed, that was preventing `elixir:clear_all_statuses` from correctly functioning.
 - A few new statuses have been added: Deep Wounds, Immunity, and Occlusion (`deep_wounds`, `immunity`, and `occlusion`, all under the `elixir` source.) All three are monolevel statuses.
     - Deep Wounds will prevent the affected entity from healing, from any source. It constantly reads their health, and if it has increased since the last tick, it will deal "true" (unavoidable) damage that brings them back down to their previous level of health.
     - Immunity prevents the affected entity from having any statuses or potion effects active, positive or negative.
     - Occlusion is like a more thorough Blindness effect, which almost fully covers the affected entity's screen.
-- At some point soon, all of these effects will be moved to their own datapack, which will also create in-game ways to acquire these effects. I want to 
+- At some point soon, all of these effects will be moved to their own datapack, which will also create in-game ways to acquire these effects.
+
+### SSIDs
+API Functions
+- A handful of API functions are now provided, to help developers interact with the SSID module. They are: `ssid:api/copy_data` and `ssid:api/track_data`.
+    - `ssid:api/copy_data` is used when you want to copy over SSID-based storage between two locations. It takes only two input parameters: `$(namespace)` and `$(path)`. The namespace is your datapack's identifier, such as "elixir", and the path is the storage path you want to affect. The function will copy all data stored under the player's previous SSID into the new SSID storage, and clear the old data location.
+    - `ssid:api/track_data` is a much easier way to achieve the above. This is a function that should be run every tick, that will automatically copy over players' SSID storage if their SSID changes.
+
+Other Changes
+- The `ssid:verify` function has been moved, and is now referenced by `ssid:internal/verify`. The `ssid:verify` function, which is invoked by `ssid:assign` and `ssid:request`, now writes the entity's UUID to storage, in the location `ssid:(ssid) data.UUID`.
 
 ### Execute Module
 SSL now has the Execute module, which is intended to expand on the vanilla capabilities of the /execute command, allowing for more complex command execution. It has three sub-modules:

@@ -9,13 +9,26 @@ execute as @a run function echoes:player/combat/proficiency/apply
 scoreboard players remove @a[scores={proficiency_temp=1..}] proficiency_temp 100
 scoreboard players set @a[scores={proficiency_temp=..-1}] proficiency_temp 0
 
+# in combat
 scoreboard players set @a[scores={in_combat=1..100}] in_combat 0
 scoreboard players remove @a[scores={in_combat=101..}] in_combat 100
 execute as @a[scores={SneakTime=1..}] if score @s in_combat > @s Tact run scoreboard players operation @s in_combat -= @s Tact
 execute as @a[scores={SneakTime=1..}] if score @s in_combat > @s Tact run scoreboard players operation @s in_combat -= @s Tact
 execute as @a[scores={SneakTime=1..,in_combat=1..}] if score @s in_combat <= @s Tact run scoreboard players set @s in_combat 0
 
-scoreboard players set @a[scores={used_firework_rocket=1..}] used_firework_rocket 0
+# scoreboard players set @a[scores={used_firework_rocket=1..}] used_firework_rocket 0
+
+# encumbrance
+execute as @a[scores={encumbrance=1..}] run function parse:decimal {score:encumbrance,scale:-0.01,function:"echoes:player/encumbrance/swim_apply"}
+execute as @a[scores={encumbrance=1..}] run function parse:decimal {score:encumbrance,scale:-0.01,function:"echoes:player/encumbrance/speed_apply"}
+execute as @a[scores={encumbrance_jump=1..,SneakTime=0}] run function parse:decimal {score:encumbrance_jump,scale:-0.01,function:"echoes:player/encumbrance/jump_apply"}
+execute as @a[scores={encumbrance=..-1},tag=encumbrance.negative_eligible] run function parse:decimal {score:encumbrance,scale:-0.01,function:"echoes:player/encumbrance/swim_apply"}
+execute as @a[scores={encumbrance=..-1},tag=encumbrance.negative_eligible] run function parse:decimal {score:encumbrance,scale:-0.01,function:"echoes:player/encumbrance/speed_apply"}
+execute as @a[scores={encumbrance_jump=..-1,SneakTime=0},tag=encumbrance.negative_eligible] run function parse:decimal {score:encumbrance_jump,scale:-0.01,function:"echoes:player/encumbrance/jump_apply"}
+
+# execute as @a run scoreboard players operation @s DexterityModifier -= @s encumbrance_jump
+
+execute as @a[scores={SneakTime=10..}] run attribute @s jump_strength modifier remove encumbrance_jump_strength
 
 # radiation
 function echoes:player/radiation

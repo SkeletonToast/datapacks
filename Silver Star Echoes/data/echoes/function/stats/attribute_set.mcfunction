@@ -42,13 +42,13 @@ execute store result score @s generic_h run attribute @s scale get 100
 
 # movement_speed: +Dex / 1000
     scoreboard players operation @s smooth_sprint_multiplier = @s Food
-        function math:divide/int {score:smooth_sprint_multiplier,div:5}
+        function math:divide/int {score:smooth_sprint_multiplier,div:6}
     scoreboard players set @s[scores={smooth_sprint_multiplier=..-1}] smooth_sprint_multiplier 0
     # scoreboard players set @s smooth_sprint_multiplier 1
 
     scoreboard players operation @s generic_attribute = @s dex_attributes
         scoreboard players set @s[scores={generic_attribute=101..}] generic_attribute 100
-            function math:percentage {base_score:generic_attribute,percentage:50}
+            function math:percentage {base_score:generic_attribute,percentage:60}
             # lowk just here so that i can adjust it more easily on the fly. that's why it's not just division
         scoreboard players operation @s generic_attribute *= @s generic_h
         function math:divide/int {score:generic_attribute,div:90}
@@ -66,10 +66,10 @@ execute store result score @s generic_h run attribute @s scale get 100
 
             # super sprinting
             execute as @s[tag=SurgeSprintEligible] if score @s SuperSprintTime >= @s SurgeSprintThreshold if predicate ss_lib:input/forward unless predicate ss_lib:input/sprint run function echoes:stats/movement/super_sprint
-            execute as @s[scores={SprintTime=40..,sse.Hunger=0,SneakTime=0}] if predicate ss_lib:input/sprint run function echoes:stats/movement/super_sprint
+            execute as @s[scores={SprintTime=40..,sse.Hunger=..3,SneakTime=0}] if predicate ss_lib:input/sprint run function echoes:stats/movement/super_sprint
             execute as @s[scores={StrafeTime=20..,SprintTime=0,SneakTime=0}] if predicate ss_lib:input/sprint run function echoes:stats/movement/super_sprint
             scoreboard players set @s[tag=!SuperSprinting] SuperSprintTime 0
-        
+
         # diseligibility
         scoreboard players set @s[scores={SprintTime=..0,StrafeTime=..0}] generic_attribute 0
         scoreboard players set @s[scores={sse.Hunger=10..}] generic_attribute 0
@@ -128,7 +128,7 @@ execute store result score @s generic_h run attribute @s scale get 100
     scoreboard players operation @s generic_attribute *= #const.2 value
         scoreboard players operation @s[scores={encumbrance=1..}] generic_attribute -= @s encumbrance
         scoreboard players set @s[scores={generic_attribute=51..}] generic_attribute 50
-            
+
             execute store result score @s generic_s run attribute @s step_height get 100
             execute store result score @s generic_h run attribute @s step_height modifier value get dexterity.step_height 100
             scoreboard players operation @s generic_s -= @s generic_h

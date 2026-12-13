@@ -5,6 +5,9 @@ execute unless data storage silver_star_homestead installed run return fail
 
 scoreboard players set @a luck_chance -1
 
+scoreboard players remove $echoes.schedule.heartbeat value 1
+execute if score $echoes.schedule.heartbeat value matches -1.. run scoreboard players set $echoes.schedule.heartbeat value 28
+
 function ss_lib:_pre_function
 function ss_lib:status/_pre_function
 function echoes:elixir/_pre_function

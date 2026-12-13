@@ -1,32 +1,35 @@
 # all this is just disabled for now.
-                return fail
+                # return fail
 
-execute if score @s encumbrance_unadjusted matches 30.. run title @s actionbar {"text":"!! You are too encumbered to move any faster. !!","color":"red"}
-execute if score @s encumbrance_unadjusted matches 30.. run scoreboard players set @s pause_actionbars 40
-execute if score @s encumbrance_unadjusted matches 30.. run return fail
+# failure conditions
+    title @s[scores={encumbrance_unadjusted=30..}] actionbar {text:"!! You are too encumbered to move any faster. !!",color:"red"}
+    scoreboard players set @s[scores={encumbrance_unadjusted=30..}] pause_actionbars 40
+    execute if score @s encumbrance_unadjusted matches 30.. run return fail
 
-execute if score @s SprintTime matches ..0 if score @s StrafeTime matches ..0 run return fail
+    execute if score @s SprintTime matches ..0 if score @s StrafeTime matches ..0 run return fail
 
-execute if score @s temp_dangerous matches 8.. run title @s[scores={OnGround=1}] actionbar {"text":"!! Your body temperature is too high. You cannot move any faster. !!","color":"red"}
-execute if score @s temp_dangerous matches ..-8 run title @s[scores={OnGround=1}] actionbar {"text":"!! Your body temperature is too low. You cannot move any faster. !!","color":"red"}
-execute unless score @s temp_dangerous matches -7..7 run scoreboard players set @s pause_actionbars 40
-execute unless score @s temp_dangerous matches -7..7 run return fail
+    title @s[scores={temp_dangerous=8..,OnGround=1}] actionbar {text:"!! Your body temperature is too high. You cannot move any faster. !!",color:"red"}
+    title @s[scores={temp_dangerous=..-8,OnGround=1}] actionbar {text:"!! Your body temperature is too low. You cannot move any faster. !!",color:"red"}
+    execute unless score @s temp_dangerous matches -7..7 run scoreboard players set @s pause_actionbars 40
+    execute unless score @s temp_dangerous matches -7..7 run return fail
 
-scoreboard players operation @s generic_c = @s SuperSprintTime
-    scoreboard players operation @s generic_c *= @s smooth_sprint_multiplier
+# super sprinting
+    scoreboard players operation @s generic_c = @s SuperSprintTime
+        scoreboard players operation @s generic_c *= @s smooth_sprint_multiplier
 
-execute if score @s sse.gamerule.smooth_sprinting matches 1 if score @s generic_c < @s generic_attribute run scoreboard players operation @s generic_attribute += @s generic_c
-execute if score @s sse.gamerule.smooth_sprinting matches 1 if score @s generic_c >= @s generic_attribute run scoreboard players operation @s generic_attribute += @s generic_attribute
-execute if score @s sse.gamerule.smooth_sprinting matches 0 run scoreboard players operation @s generic_attribute += @s generic_attribute
+    execute if score @s sse.gamerule.smooth_sprinting matches 1 if score @s generic_c < @s generic_attribute run scoreboard players operation @s generic_attribute += @s generic_c
+    execute if score @s sse.gamerule.smooth_sprinting matches 1 if score @s generic_c >= @s generic_attribute run scoreboard players operation @s generic_attribute += @s generic_attribute
+    execute if score @s sse.gamerule.smooth_sprinting matches 0 run scoreboard players operation @s generic_attribute += @s generic_attribute
 
 # surge sprinting
     tag @s remove SurgeSprintEligible
-    tag @s[scores={Dexterity=70..}] add SurgeSprintEligible
-    tag @s[scores={Dexterity=30..},predicate=!ss_lib:is/swimming] add SurgeSprintEligible
-    tag @s[scores={sse.Physique=50..},predicate=!ss_lib:is/swimming] add SurgeSprintEligible
-    tag @s[scores={EchoLevel=80..},predicate=!ss_lib:is/swimming] add SurgeSprintEligible
-    tag @s[scores={SurgeSprintThreshold=-1}] remove SurgeSprintEligible
-    execute if score @s SuperSprintTime >= @s SurgeSprintThreshold as @s[tag=SurgeSprintEligible] run function run:interval {ticks:10,run:"xp add @s -1 points"}
+    # tag @s[scores={Dexterity=70..}] add SurgeSprintEligible
+    # tag @s[scores={Dexterity=30..},predicate=!ss_lib:is/swimming] add SurgeSprintEligible
+    # tag @s[scores={sse.Physique=50..},predicate=!ss_lib:is/swimming] add SurgeSprintEligible
+    # tag @s[scores={EchoLevel=80..},predicate=!ss_lib:is/swimming] add SurgeSprintEligible
+    # tag @s[scores={SurgeSprintThreshold=-1}] remove SurgeSprintEligible
+        # surge sprinting is fully disabled for now
+    execute if score @s SuperSprintTime >= @s SurgeSprintThreshold as @s[tag=SurgeSprintEligible] run function ss_lib:interval/global {interval:10,run:"xp add @s -1 points"}
 
     execute if score @s SuperSprintTime = @s SurgeSprintThreshold as @s[tag=SurgeSprintEligible,scores={OnGround=1}] at @s anchored eyes positioned ^ ^ ^ run playsound entity.breeze.wind_burst master @s ~ ~ ~ 0.3 0.7
     execute if score @s SuperSprintTime = @s SurgeSprintThreshold as @s[tag=SurgeSprintEligible,scores={OnGround=1}] at @s anchored eyes positioned ^ ^ ^ run playsound entity.player.splash.high_speed master @s ~ ~ ~ 0.3 0.7
@@ -57,33 +60,34 @@ execute if score @s sse.gamerule.smooth_sprinting matches 0 run scoreboard playe
     tag @s[predicate=ss_lib:input/jump] remove SurgeJumpEligible
     tag @s[scores={OnGround=0}] remove SurgeJumpEligible
 
-# out of combat
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=40..},tag=InCombat] hunger 1 4 true
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=30..39},tag=InCombat] hunger 1 9 true
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=20..29},tag=InCombat] hunger 1 14 true
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=10..19},tag=InCombat] hunger 1 19 true
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=..9},tag=InCombat] hunger 1 24 true
+# hunger
+    # out of combat
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=40..},tag=InCombat] hunger 1 4 true
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=30..39},tag=InCombat] hunger 1 9 true
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=20..29},tag=InCombat] hunger 1 14 true
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=10..19},tag=InCombat] hunger 1 19 true
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=..9},tag=InCombat] hunger 1 24 true
 
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=40..},tag=InCombat] hunger 1 4 true
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=30..39},tag=InCombat] hunger 1 9 true
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=20..29},tag=InCombat] hunger 1 14 true
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=10..19},tag=InCombat] hunger 1 19 true
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=..9},tag=InCombat] hunger 1 24 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=40..},tag=InCombat] hunger 1 4 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=30..39},tag=InCombat] hunger 1 9 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=20..29},tag=InCombat] hunger 1 14 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=10..19},tag=InCombat] hunger 1 19 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=..9},tag=InCombat] hunger 1 24 true
 
-# in combat
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=50..},tag=InCombat] hunger 1 4 true
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=40..49},tag=InCombat] hunger 1 9 true
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=30..39},tag=InCombat] hunger 1 14 true
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=20..29},tag=InCombat] hunger 1 19 true
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=10..19},tag=InCombat] hunger 1 24 true
-effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=..09},tag=InCombat] hunger 1 29 true
+    # in combat
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=50..},tag=InCombat] hunger 1 4 true
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=40..49},tag=InCombat] hunger 1 9 true
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=30..39},tag=InCombat] hunger 1 14 true
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=20..29},tag=InCombat] hunger 1 19 true
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=10..19},tag=InCombat] hunger 1 24 true
+    effect give @s[tag=!SurgeSprintEligible,scores={OnGround=1,Dexterity=..09},tag=InCombat] hunger 1 29 true
 
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=50..},tag=InCombat] hunger 1 4 true
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=40..49},tag=InCombat] hunger 1 9 true
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=30..39},tag=InCombat] hunger 1 14 true
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=20..29},tag=InCombat] hunger 1 19 true
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=10..19},tag=InCombat] hunger 1 24 true
-execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=..09},tag=InCombat] hunger 1 29 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=50..},tag=InCombat] hunger 1 4 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=40..49},tag=InCombat] hunger 1 9 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=30..39},tag=InCombat] hunger 1 14 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=20..29},tag=InCombat] hunger 1 19 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=10..19},tag=InCombat] hunger 1 24 true
+    execute unless score @s SuperSprintTime >= @s SurgeSprintThreshold run effect give @s[tag=SurgeSprintEligible,scores={OnGround=1,Dexterity=..09},tag=InCombat] hunger 1 29 true
 
 # score updating
 scoreboard players add @s[scores={OnGround=1}] SuperSprintTime 1

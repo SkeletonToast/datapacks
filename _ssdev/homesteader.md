@@ -179,6 +179,7 @@ Portal stones - option 3
 
 Final Decision
 - Going mainly with option 2.
+- Portal stones can be consumed to create a rift, and then other portal stones can be bound to existing rifts, much like lodestones.
 
 ## Homesteader gamerules
 - light_campfires_when_placed
