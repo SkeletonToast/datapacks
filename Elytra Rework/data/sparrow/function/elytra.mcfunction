@@ -23,7 +23,7 @@ scoreboard players add @s[scores={sparrow.dash.used=1..}] sparrow.dash.used 1
 # gliding
 scoreboard players operation @s sparrow.generic = @s sparrow.glide.time
 
-scoreboard players set @s[scores={sparrow.glide.time=..-1},predicate=sparrow:input/sneak] sparrow.glide.time 0
+scoreboard players set @s[scores={sparrow.glide.time=..-1,sparrow.input.jump=0},predicate=sparrow:input/sneak] sparrow.glide.time 0
 scoreboard players set @s[scores={sparrow.glide.time=1..,sparrow.input.jump=0},predicate=!sparrow:input/sneak] sparrow.glide.time -5
 execute as @s[gamemode=!spectator,scores={sparrow.on_ground=..0,sparrow.input.jump=1..,sparrow.dash.cooldown=1..}] run function sparrow:movement/glide
 execute as @s[gamemode=!spectator,scores={sparrow.on_ground=..0}] if score @s sparrow.glide.time matches ..-1 run function sparrow:movement/glide

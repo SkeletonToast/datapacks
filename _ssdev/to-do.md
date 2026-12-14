@@ -14,17 +14,32 @@ Elytra Nerf
 ## Elytra Rework
 - directional dashing
 - fixed gliding attributes bug
+    - prev gliding attributes could be applied and then not unapplied
 - no longer triggers while flying in creative
 - gliding with jump key
 - cooldown reduced
-- investigate why gravity doesn't apply correctly when jump and crouch are held?
-    - also investigate why i have like three different gravity applications
 
 ## Elytra Rework Version 1.1
-Thank you for downloading Elytra Rework! This version brings a few new features, and a few bug fixes.
+Thank you for downloading Elytra Rework! This version brings a few new features and changes, and a few bug fixes.
+
+I hope you enjoy this update!
 
 ### Directional Dashing
-Players can now directionally air-dash with Elytra. Now, instead of only being able to dash forward, players can dash
+Players can now directionally air-dash with Elytra. Now, instead of only being able to air-dash forward, players can air-dash in eight directions horizontally, and directly upward.
+
+The direction of air-dash is determined based on which of the four movement keys the player is inputting (usually out of WASD). The four cardinal directions will send them directly that way, with right and left sending them at a slightly upward angle. Air-dashing forward-right and forward-left will send the player mostly forward, and air-dashing backward-right and backward-left will send them mostly backward, but they do still send the player at a diagonal angle.
+
+Inputting jump in midair, without any movement keys, will launch the player straight up.
+
+### Gliding Changes
+Gliding is now a lot less strong, but also easier to execute. Previously, and when testing the new features, I found that it was very easy to cover long distances just by dashing straight up and then gliding, which felt like it made Elytra too strong. Now, gliding isn't as effective while ascending, and players' glide strength decays faster. However, players can also now hold jump to glide immediately after an air-dash, and they have better control over their horizontal motion sooner after releasing the glide key.
+
+Gliding with the jump key is quicker and easier, and offers more precision, but doesn't let players accrue as much speed as gliding with the crouch key. For covering distance, crouch-gliding is better, but for precision, jump-gliding is better.
+
+### General Changes / Fixes
+- Players now have less cooldown after dashing.
+- Players in creative mode will no longer trigger air-dashes and gliding while they are manually flying (as in, when you double-tap the jump key).
+- A bug has been fixed, that would previously cause gliding to sometimes last longer than intended.
 
 ## Elixir+
 Vanilla Effects
@@ -257,6 +272,8 @@ funsies
 ## Library
 - holy shit??? environment attribute number providers???? that's fucking huge are you kidding me
 
+- change as many helper functions as you can so that they don't require a living executor to run
+
 - test to see if "null" works as an invalid function, or if it will cause compilation errors
     - works! probably still good practice to just have a null function
 
@@ -265,7 +282,7 @@ funsies
   - change elixir so that applications have specific ids, so that you can only clear a SPECIFIC application if you want
   - maybe change it so that specific statuses can be "built up", for example in ds?
     - you could just run a separate function along with the original custom status function, and that would just automatically apply it / increase the amplifier when the player surpassed a certain amount of buildup
-  - maybe partition all the advanced status configurations into a separate config file that you can just run once, so that you don't have like eleven different parameters for the status load function
+  - maybe partition all the advanced status configurations into a separate config file that you can just run once, so that you don't have like eleven different parameters for every single status load function
     - monolevel/polylevel
     - max amplifier, if polylevel
       - alternatively, just say that functions with a maximum amplifier of 1 are monolevel. would be easier
