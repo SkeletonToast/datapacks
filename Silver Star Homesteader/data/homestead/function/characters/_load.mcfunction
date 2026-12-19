@@ -12,5 +12,5 @@ scoreboard objectives add character.gender dummy
     # 2 - male
     # 3 - other
 
-# function parse:phantom/simple {target:"$homestead.gamerule.character_limit",score:value,function:"homestead:characters/create_character_scores"}
+# function parse:simple {score:"$homestead.gamerule.character_limit value",function:"homestead:characters/create_character_scores"}
     # i don't even need to do this. just store the relevant info in ssid storage when you switch. way easier and then you don't have to create a billion scores

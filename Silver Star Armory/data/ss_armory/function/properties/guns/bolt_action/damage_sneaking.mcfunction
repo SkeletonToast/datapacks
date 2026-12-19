@@ -4,7 +4,7 @@ execute as @s[scores={raycast_lifetime=..149}] run function math:divide/int {sco
 execute as @s[scores={raycast_lifetime=150..224}] run function math:divide/int {score:"@s generic_a",div:7}
 execute as @s[scores={raycast_lifetime=225..}] run function math:divide/int {score:"@s generic_a",div:10}
 scoreboard players set @s[scores={generic_a=..0}] generic_a 1
-function parse:decimal {function:"ss_armory:properties/guns/bolt_action/damage",score:generic_a,scale:0.1}
+function parse:decimal {score:"@s generic_a",function:"ss_armory:properties/guns/bolt_action/damage",scale:0.1}
 tag @n add StatusEligible
 # scoreboard players add @n encumbered_timer 20
 

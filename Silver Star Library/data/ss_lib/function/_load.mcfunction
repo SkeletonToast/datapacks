@@ -207,7 +207,7 @@ scoreboard objectives add raycast_lifetime dummy
 
 function ss_lib:whitelist {"player":"fcae9d64-e670-4e69-ab8f-bef0e9d7da12"}
 
-scoreboard objectives add run_recursions dummy
+# scoreboard objectives add run_recursions dummy
 
 scoreboard objectives add ssid dummy
 scoreboard objectives add ssid.tracked dummy

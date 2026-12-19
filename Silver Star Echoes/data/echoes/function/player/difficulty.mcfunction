@@ -84,3 +84,7 @@ scoreboard players set @s[scores={sse.difficulty=7}] sse.difficulty.encumbrance_
 scoreboard players set @s[scores={sse.difficulty=7}] sse.difficulty.exhaustion_multiplier 140
 scoreboard players set @s[scores={sse.difficulty=7}] sse.difficulty.radiation_multiplier 25
 scoreboard players set @s[scores={sse.difficulty=7}] sse.difficulty.leveling_multiplier 150
+
+    # monarch combat entry
+    execute if score $echoes.schedule.heartbeat value matches 0 run function ss_lib:fetch/weapon {s:"@a[scores={sse.difficulty=7,in_combat=0}]"}
+    execute if score $echoes.schedule.heartbeat value matches 0 run scoreboard players add @a[scores={sse.difficulty=7,in_combat=0,WeaponType=1..}] in_combat 5600

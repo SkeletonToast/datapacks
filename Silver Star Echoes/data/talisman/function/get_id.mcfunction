@@ -8,5 +8,5 @@ scoreboard players operation @s talisman.id_verify %= @s generic_a
 scoreboard players set @s talisman.generic.id 2
 function math:power/score {base_score:"@s talisman.generic.id",exponent_score:"@s talisman.id_verify"}
 
-function parse:simple {score:generic_t,function:"talisman:talismans/equip_score"}
+function parse:simple {score:"@s generic_t",function:"talisman:talismans/equip_score"}
 # send generic_t and talisman.generic.id to equip_score. add the talisman_generic_id score to talisman.active_talismans.$(generic_t) AFTER verifying

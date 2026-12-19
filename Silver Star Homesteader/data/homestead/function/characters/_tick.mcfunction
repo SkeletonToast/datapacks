@@ -1,1 +1,1 @@
-execute as @a run function parse:simple {function:"homestead:characters/character/switch",score:ssid}
+execute as @a run function parse:simple {score:"@s ssid",function:"homestead:characters/character/switch"}

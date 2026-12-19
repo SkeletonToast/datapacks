@@ -59,7 +59,7 @@ scoreboard players set @a sparrow.dash.charges_maximum 2
 scoreboard players set @a sparrow.launch_strength 8000
 scoreboard players set @a[scores={sparrow.on_ground=1..}] sparrow.glide.strength 600
 scoreboard players remove @a[scores={sparrow.glide.time=1..,sparrow.glide.strength=1..}] sparrow.glide.strength 1
-# execute as @a[scores={sparrow.glide.time=1..}] run function parse:simple {score:"sparrow.glide.time",function:"ss_lib:output_test"}
-# execute as @a[scores={sparrow.glide.time=1..}] run function parse:simple {score:sparrow.glide.strength,function:"ss_lib:output_test"}
+# execute as @a[scores={sparrow.glide.time=1..}] run function parse:simple {score:"@s sparrow.glide.time",function:"ss_lib:output_test"}
+# execute as @a[scores={sparrow.glide.time=1..}] run function parse:simple {score:"@s sparrow.glide.strength",function:"ss_lib:output_test"}
 
 scoreboard players set @a InWater -1

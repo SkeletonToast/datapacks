@@ -37,7 +37,7 @@ execute store result score @s generic_h run attribute @s scale get 100
     execute if score @s generic_attribute < @s Tenacity run scoreboard players operation @s generic_attribute = @s Tenacity
     execute if score @s generic_attribute > @s sse.difficulty.health_limit run scoreboard players operation @s generic_attribute = @s sse.difficulty.health_limit
     execute unless score @s generic_attribute = @s res_max_health run function parse:simple \
-        {score:generic_attribute,function:"echoes:stats/set/max_health"}
+        {score:"@s generic_attribute",function:"echoes:stats/set/max_health"}
             # this sets base max health, so don't worry about subtracting Tenacity or anything
 
 # movement_speed: +Dex / 1000
@@ -81,13 +81,13 @@ execute store result score @s generic_h run attribute @s scale get 100
 
     scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s dex_movement_speed run function parse:decimal \
-        {score:generic_attribute,scale:0.001,function:"echoes:stats/set/movement_speed"}
+        {score:"@s generic_attribute",scale:0.001,function:"echoes:stats/set/movement_speed"}
     scoreboard players set @s[scores={generic_attribute=321..}] generic_attribute 320
     execute unless score @s sse.Physique > @s Dexterity if score @s Dexterity matches 70.. unless score @s generic_attribute = @s dex_air_drag_modifier run function parse:decimal \
-        {score:generic_attribute,scale:-0.0025,function:"echoes:stats/set/air_drag_modifier"}
+        {score:"@s generic_attribute",scale:-0.0025,function:"echoes:stats/set/air_drag_modifier"}
     scoreboard players set @s[scores={generic_attribute=161..}] generic_attribute 160
     execute unless score @s Dexterity > @s sse.Physique unless score @s generic_attribute = @s dex_friction_modifier run function parse:decimal \
-        {score:generic_attribute,scale:-0.005,function:"echoes:stats/set/friction_modifier"}
+        {score:"@s generic_attribute",scale:-0.005,function:"echoes:stats/set/friction_modifier"}
 
 # fall_damage_multiplier: -[higher of Dex/Tact] (cap of 45) * 3 / 2
     scoreboard players operation @s generic_attribute = @s dex_attributes
@@ -97,8 +97,8 @@ execute store result score @s generic_h run attribute @s scale get 100
     function math:divide/int {score:"@s generic_attribute",div:2}
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s dex_tact_fall_damage_multiplier run function parse:decimal \
-        {score:generic_attribute,scale:-0.01,function:"echoes:stats/set/fall_damage_multiplier"}
-        # {score:generic_attribute,prepend:"-",append:".",prepend_position:0,append_position:2,function:"echoes:stats/set/fall_damage_multiplier"}
+        {score:"@s generic_attribute",scale:-0.01,function:"echoes:stats/set/fall_damage_multiplier"}
+        # {score:"@s generic_attribute",prepend:"-",append:".",prepend_position:0,append_position:2,function:"echoes:stats/set/fall_damage_multiplier"}
 
 # safe_fall_distance: +[higher of Dex/Tact] / 3
     scoreboard players operation @s generic_attribute = @s dex_attributes
@@ -107,7 +107,7 @@ execute store result score @s generic_h run attribute @s scale get 100
     function math:divide/int {score:"@s generic_attribute",div:3}
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s dex_tact_safe_fall_distance run function parse:simple \
-        {score:generic_attribute,function:"echoes:stats/set/safe_fall_distance"}
+        {score:"@s generic_attribute",function:"echoes:stats/set/safe_fall_distance"}
 
 # jump_strength: +Dex
     scoreboard players operation @s generic_attribute = @s dex_attributes
@@ -120,7 +120,7 @@ execute store result score @s generic_h run attribute @s scale get 100
         scoreboard players set @s[tag=InCombat,predicate=!ss_lib:input/sneak] generic_attribute 0
         execute if score $sse.gamerule.combat_jump_scaling true matches 0 unless score @s SuperSprintTime matches 1.. run scoreboard players set @s[tag=InCombat] generic_attribute 0
     execute unless score @s generic_attribute = @s dex_jump_strength run function parse:decimal \
-        {score:generic_attribute,scale:0.01,function:"echoes:stats/set/jump_strength"}
+        {score:"@s generic_attribute",scale:0.01,function:"echoes:stats/set/jump_strength"}
 
 # step_height: +(Dex - 10) * 2
     scoreboard players operation @s generic_attribute = @s dex_attributes
@@ -140,7 +140,7 @@ execute store result score @s generic_h run attribute @s scale get 100
             scoreboard players operation @s generic_attribute -= @s generic_s
 
     execute unless score @s generic_attribute = @s dex_step_height run function parse:decimal \
-        {score:generic_attribute,scale:0.01,function:"echoes:stats/set/step_height"}
+        {score:"@s generic_attribute",scale:0.01,function:"echoes:stats/set/step_height"}
 
 # sneaking_speed: +tact_attributes
     scoreboard players operation @s generic_attribute = @s tact_attributes
@@ -148,14 +148,14 @@ execute store result score @s generic_h run attribute @s scale get 100
         # scoreboard players set @s[predicate=!ss_lib:is/sneaking] generic_attribute 0
         # scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s tact_sneaking_speed run function parse:decimal \
-        {score:generic_attribute,scale:0.008,function:"echoes:stats/set/sneaking_speed"}
+        {score:"@s generic_attribute",scale:0.008,function:"echoes:stats/set/sneaking_speed"}
 
 # block_break_speed: +Strength * 2
     scoreboard players operation @s generic_attribute = @s str_attributes
     scoreboard players operation @s generic_attribute *= #const.2 value
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s str_block_break_speed run function parse:decimal \
-        {score:generic_attribute,scale:0.01,function:"echoes:stats/set/block_break_speed"}
+        {score:"@s generic_attribute",scale:0.01,function:"echoes:stats/set/block_break_speed"}
 
 # knockback_resistance: +(Str - 20) * 2 (minimum of 0)
     # effective cap at 70 Strength
@@ -167,7 +167,7 @@ execute store result score @s generic_h run attribute @s scale get 100
     # scoreboard players operation @s generic_attribute *= #const.2 value
     scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s str_knockback_resistance run function parse:decimal \
-        {score:generic_attribute,scale:0.02,function:"echoes:stats/set/knockback_resistance"}
+        {score:"@s generic_attribute",scale:0.02,function:"echoes:stats/set/knockback_resistance"}
 
 # block_interaction_range and entity_interaction_range: +((Tact - 25) * 1.5)%
     scoreboard players operation @s generic_attribute = @s tact_attributes
@@ -177,7 +177,7 @@ execute store result score @s generic_h run attribute @s scale get 100
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
         # function math:divide/int {score:"@s generic_attribute",div:10}
     execute unless score @s generic_attribute = @s tact_interaction_range run function parse:decimal \
-        {score:generic_attribute,scale:0.001,function:"echoes:stats/set/interaction_range"}
+        {score:"@s generic_attribute",scale:0.001,function:"echoes:stats/set/interaction_range"}
 
 # movement_efficiency: +(Tact * 2)
     # effective cap at 50 Tact
@@ -186,7 +186,7 @@ execute store result score @s generic_h run attribute @s scale get 100
     # scoreboard players operation @s generic_attribute *= #const.2 value
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s tact_interaction_range run function parse:decimal \
-        {score:generic_attribute,scale:0.02,function:"echoes:stats/set/movement_efficiency"}
+        {score:"@s generic_attribute",scale:0.02,function:"echoes:stats/set/movement_efficiency"}
 
 # water_movement_efficiency: +(Tact * 2)
     scoreboard players operation @s generic_attribute = @s tact_attributes
@@ -194,14 +194,14 @@ execute store result score @s generic_h run attribute @s scale get 100
     # scoreboard players operation @s generic_attribute *= #const.2 value
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s tact_interaction_range run function parse:decimal \
-        {score:generic_attribute,scale:0.02,function:"echoes:stats/set/water_movement_efficiency"}
+        {score:"@s generic_attribute",scale:0.02,function:"echoes:stats/set/water_movement_efficiency"}
 
 # submerged_mining_speed: +Tact
     scoreboard players operation @s generic_attribute = @s tact_attributes
     scoreboard players remove @s generic_attribute 15
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s tact_interaction_range run function parse:decimal \
-        {score:generic_attribute,scale:0.01,function:"echoes:stats/set/submerged_mining_speed"}
+        {score:"@s generic_attribute",scale:0.01,function:"echoes:stats/set/submerged_mining_speed"}
 
 # camera_distance: +(Tact - 10) / 5
     scoreboard players set @s generic_attribute 0
@@ -215,7 +215,7 @@ execute store result score @s generic_h run attribute @s scale get 100
         scoreboard players set @s[scores={SneakTime=0},tag=!tact_camera_locked] generic_attribute 0
         execute if score $tactCameraDolly true matches 1 as @s[tag=!tact_camera_locked] run execute if score @s generic_attribute > @s generic_a run scoreboard players operation @s generic_attribute = @s generic_a
     execute unless score @s generic_attribute = @s tact_camera_distance run function parse:decimal \
-        {score:generic_attribute,scale:0.1,function:"echoes:stats/set/camera_distance"}
+        {score:"@s generic_attribute",scale:0.1,function:"echoes:stats/set/camera_distance"}
 
 # burning_time: -Soul * 8 / 5
     scoreboard players operation @s generic_attribute = @s soul_attributes
@@ -224,19 +224,19 @@ execute store result score @s generic_h run attribute @s scale get 100
     # function math:divide/int {score:"@s generic_attribute",div:5}
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s soul_burning_time run function parse:decimal \
-        {score:generic_attribute,scale:-0.016,function:"echoes:stats/set/burning_time"}
-        # {score:generic_attribute,prepend:"-",append:".",prepend_position:0,append_position:2,function:"echoes:stats/set/burning_time"}
+        {score:"@s generic_attribute",scale:-0.016,function:"echoes:stats/set/burning_time"}
+        # {score:"@s generic_attribute",prepend:"-",append:".",prepend_position:0,append_position:2,function:"echoes:stats/set/burning_time"}
 
 # oxygen_bonus: +Soul
     scoreboard players operation @s generic_attribute = @s soul_attributes
     scoreboard players remove @s generic_attribute 15
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s soul_oxygen_bonus run function parse:decimal \
-        {score:generic_attribute,scale:0.1,function:"echoes:stats/set/oxygen_bonus"}
+        {score:"@s generic_attribute",scale:0.1,function:"echoes:stats/set/oxygen_bonus"}
 
 # luck: +Soul - 10
     scoreboard players operation @s generic_attribute = @s soul_attributes
     scoreboard players remove @s generic_attribute 15
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
     execute unless score @s generic_attribute = @s soul_luck run function parse:simple \
-        {score:generic_attribute,function:"echoes:stats/set/luck"}
+        {score:"@s generic_attribute",function:"echoes:stats/set/luck"}

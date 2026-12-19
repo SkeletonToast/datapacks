@@ -1,7 +1,7 @@
-execute unless entity @s[scores={run_recursions=1..}] run scoreboard players set @s run_recursions 0
+execute unless score $run.recursions value matches 1.. run scoreboard players set #run.recursions value 0
 
-$function parse:simple {score:run_recursions,function:"$(function)"}
+$function parse:simple {score:"$run.recursions value",function:"$(function)"}
 
-scoreboard players add @s run_recursions 1
-$execute unless entity @s[scores={run_recursions=$(r)..}] run function run:recur_macro {function:"$(function)",r:$(r)}
-$scoreboard players set @s[scores={run_recursions=$(r)..}] run_recursions -1
+scoreboard players add $run.recursions value 1
+$execute unless score $run.recursions value matches $(r).. run function run:recur_macro {function:"$(function)",r:$(r)}
+$execute unless score $run.recursions value matches $(r).. run scoreboard players reset $run.recursions value

@@ -5,7 +5,7 @@
 # say lightweight
 
 execute as @s[scores={elixir.generic.amplifier=1..9}] run function parse:simple \
-    {function:"elixir:status/lightweight/attributes",score:elixir.generic.amplifier}
+    {score:"@s elixir.generic.amplifier",function:"elixir:status/lightweight/attributes"}
 
 execute unless score @s elixir.generic.amplifier matches 10.. run return fail
 attribute @s gravity modifier add elixir.lightweight.gravity -0.95 add_multiplied_total

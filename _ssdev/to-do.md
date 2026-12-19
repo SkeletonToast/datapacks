@@ -275,13 +275,16 @@ funsies
     - and change all current instances of return fail to return a success if applicable, just for good practice
 - change parameter names to be simpler, for example, change output_score to just output where applicable
     - i am assuming that anybody using this developer library can figure out what to do.
-- relatedly, maybe add little blurbs in functions that notes what the input macros do, so even if people aren't sure/don't have access to the documentation, they can figure out what they need to pass and what they need to be
+- relatedly, maybe add little blurbs in functions that notes what the input macros do, so even if people aren't sure/don't have access to the documentation, they can figure out what they need to pass and what they need to be aware of
+- actionbar queueing
 
 - NEW PARSE FUNCTION!!!
     - lets you specify the amount of inputs, and will recur and output those one by one into the final function as "value1", "value2", etc.
     - the input of amount of inputs will recur upon itself and append
     - or. i mean. if it's unended you could just assign scores to data storage and run the function with that. but that wouldn't let you use macros super easily
         - until you find a use for this new function, probably just do that
+    - this would be hard because i'm not sure if you could pass numbers to be used as macros in later functions
+        - one alternative would maybe be putting everything in an array?
 - have some equivalent function that lets you compute accurate attribute multipliers, instead of adding flat values
 - make interval function, that you run every tick, and will run your specified command if GameTime is on a certain interval
 - add decimal multiplication function
@@ -311,7 +314,6 @@ funsies
 - add actionbar system to github feature breakdown
 - add dev functions to pulse remove components and then restore them, like glider or interactable, so people can like force-stop them. for interactable, if you can, only restore it when the interact key is no longer being input
 - change parse to be able to return values thru parsing
-- change run functions to not need an executing entity
 
 NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to running the function through other functions! invoking a circle by calling a function works fine, but NOT when calling it through a parse function, even if the final circle does not even use the parsed score. calling it through multiple functions also works fine, so either it's something with the parse function specifically, or maybe just something else about passing macros. no idea. LOOK INTO THIS!!!
     - Another note: It seems to be something with the nodes. Running multiple instances of circle draw doesn't give any error unless the node counts are DIFFERENT. maybe the nodes are just not getting cleared between instances?
@@ -323,7 +325,11 @@ NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to runni
 - absolute value now takes `score` input as selector and score, not just scoreboard objective
 - math power functions will now set the score to 0 if the exponent is negative, and 1 if the exponent is equal to 0
 - fixed chance:score so that it actually asks for the correct input macros
+- run functions no longer require executor
 - constants (-)1000, (-)10000, (-)100000, and (-)1000000 are now defined by default
+- digit_counter score no longer initializes
+- ALL PHANTOM PARSE FUNCTIONS ARE OFFICIALLY DEPRECATED
+    - all parse functions have been unified into a single library, which takes a selector/target AND score for the `$(score)` input, instead of target and score separately
 
 - changed a bunch of functions so that their input score is now a selector AND score, not just a scoreboard objective
     - digit counter
@@ -334,3 +340,4 @@ NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to runni
     - division
     - powers
     - basically every math function
+    - ALL parse functions

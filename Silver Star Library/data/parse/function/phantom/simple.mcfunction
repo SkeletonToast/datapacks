@@ -1,1 +1,1 @@
-$function parse:phantom/decimal {target:"$(target)",score:"$(score)",scale:1,function:"$(function)"}
+$function parse:simple {score:"$(target) $(score)",function:"$(function)"}

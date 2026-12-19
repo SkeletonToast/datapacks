@@ -19,12 +19,12 @@ execute as @a[scores={SneakTime=1..,in_combat=1..}] if score @s in_combat <= @s 
 # scoreboard players set @a[scores={used_firework_rocket=1..}] used_firework_rocket 0
 
 # encumbrance
-execute as @a[scores={encumbrance=1..}] run function parse:decimal {score:encumbrance,scale:-0.01,function:"echoes:player/encumbrance/swim_apply"}
-execute as @a[scores={encumbrance=1..}] run function parse:decimal {score:encumbrance,scale:-0.01,function:"echoes:player/encumbrance/speed_apply"}
-execute as @a[scores={encumbrance_jump=1..,SneakTime=0}] run function parse:decimal {score:encumbrance_jump,scale:-0.01,function:"echoes:player/encumbrance/jump_apply"}
-execute as @a[scores={encumbrance=..-1},tag=encumbrance.negative_eligible] run function parse:decimal {score:encumbrance,scale:-0.01,function:"echoes:player/encumbrance/swim_apply"}
-execute as @a[scores={encumbrance=..-1},tag=encumbrance.negative_eligible] run function parse:decimal {score:encumbrance,scale:-0.01,function:"echoes:player/encumbrance/speed_apply"}
-execute as @a[scores={encumbrance_jump=..-1,SneakTime=0},tag=encumbrance.negative_eligible] run function parse:decimal {score:encumbrance_jump,scale:-0.01,function:"echoes:player/encumbrance/jump_apply"}
+execute as @a[scores={encumbrance=1..}] run function parse:decimal {score:"@s encumbrance",scale:-0.01,function:"echoes:player/encumbrance/swim_apply"}
+execute as @a[scores={encumbrance=1..}] run function parse:decimal {score:"@s encumbrance",scale:-0.01,function:"echoes:player/encumbrance/speed_apply"}
+execute as @a[scores={encumbrance_jump=1..,SneakTime=0}] run function parse:decimal {score:"@s encumbrance_jump",scale:-0.01,function:"echoes:player/encumbrance/jump_apply"}
+execute as @a[scores={encumbrance=..-1},tag=encumbrance.negative_eligible] run function parse:decimal {score:"@s encumbrance",scale:-0.01,function:"echoes:player/encumbrance/swim_apply"}
+execute as @a[scores={encumbrance=..-1},tag=encumbrance.negative_eligible] run function parse:decimal {score:"@s encumbrance",scale:-0.01,function:"echoes:player/encumbrance/speed_apply"}
+execute as @a[scores={encumbrance_jump=..-1,SneakTime=0},tag=encumbrance.negative_eligible] run function parse:decimal {score:"@s encumbrance_jump",scale:-0.01,function:"echoes:player/encumbrance/jump_apply"}
 
 # execute as @a run scoreboard players operation @s DexterityModifier -= @s encumbrance_jump
 
@@ -53,7 +53,7 @@ function echoes:player/xp_level/_main
         # if anything grants ichor damage immunity, put it here, before the below function
 execute as @s[scores={sse.allegiance=3}] run scoreboard players operation @s ichor_damage /= #const.2 value
 
-execute as @a[scores={ichor_damage=1..}] run function parse:simple {score:ichor_damage,function:"echoes:player/combat/ichor_damage"}
+execute as @a[scores={ichor_damage=1..}] run function parse:simple {score:"@s ichor_damage",function:"echoes:player/combat/ichor_damage"}
 scoreboard players set @a ichor_damage 0
 
 advancement revoke @a only echoes:using_clock

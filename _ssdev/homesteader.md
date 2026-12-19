@@ -49,6 +49,8 @@ Familiars module (pet rework)
 - add an item that lets you target a specific entity for your pets to attack
     - this item would probably also let you de-aggro your pets
     - this could be a staff!
+- give extra damage reduction to entities that are far away from the user
+    - maybe this could even be scaled with soul!
 
 Various cosmetic immersion things
 - at-will height changing!

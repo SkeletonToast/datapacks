@@ -1,1 +1,1 @@
-$function parse:phantom/macros/decimal {target:"$(target)",score:"$(score)",scale:1,function:"$(function)",macros:"$(macros)"}
+$function parse:macros/simple {score:"$(target) $(score)",function:"$(function)",macros:"$(macros)"}

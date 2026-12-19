@@ -1,5 +1,5 @@
 # Resolve
-function parse:simple {score:Tenacity,function:"echoes:stats/attribute_default_max_health"}
+function parse:simple {score:"@s Tenacity",function:"echoes:stats/attribute_default_max_health"}
 
 # Dexterity
 attribute @s movement_speed base reset

@@ -7,10 +7,10 @@ scoreboard players operation @s generic_a = @s generic_attribute
     function math:divide/int {score:"@s generic_a",div:10}
     scoreboard players set @s[scores={generic_a=100..}] generic_a 99
 execute as @s[scores={generic_a=1..}] run function parse:simple \
-    {score:generic_a,function:"echoes:monsters/spawn_max_health"}
+    {score:"@s generic_a",function:"echoes:monsters/spawn_max_health"}
 execute as @s[scores={generic_a=1..}] run function parse:simple \
-    {score:generic_a,function:"echoes:monsters/spawn_armor"}
+    {score:"@s generic_a",function:"echoes:monsters/spawn_armor"}
 execute as @s[scores={generic_a=1..}] run function parse:simple \
-    {score:generic_a,function:"echoes:monsters/spawn_attack_damage"}
+    {score:"@s generic_a",function:"echoes:monsters/spawn_attack_damage"}
 execute as @s[scores={generic_a=1..}] run function parse:simple \
-    {score:generic_a,function:"echoes:monsters/spawn_scale"}
+    {score:"@s generic_a",function:"echoes:monsters/spawn_scale"}

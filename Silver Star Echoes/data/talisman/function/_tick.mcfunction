@@ -8,4 +8,4 @@ execute as @r run function run:recur_macro {function:"talisman:talismans/_main",
 
 # execute as SkeletonToast run function talisman:talismans/bank_1/_id_27
 
-# execute as @r run function parse:simple {score:talisman.total_talismans,function:"talisman:macro_directory/talismans/_main"}
+# execute as @r run function parse:simple {score:"@s talisman.total_talismans",function:"talisman:macro_directory/talismans/_main"}
