@@ -1,6 +1,6 @@
-$scoreboard players operation @s generic_a = @s $(score)
-$scoreboard players set @s generic_b $(round)
-scoreboard players operation @s generic_a %= @s generic_b
+$scoreboard players operation $math generic_a = $(score)
+$scoreboard players set $math generic_b $(round)
+scoreboard players operation $math generic_a %= $math generic_b
 
 # round
-$execute if score @s generic_a matches 1.. run scoreboard players operation @s $(score) -= @s generic_a
+$execute if score $math generic_a matches 1.. run scoreboard players operation $(score) -= $math generic_a

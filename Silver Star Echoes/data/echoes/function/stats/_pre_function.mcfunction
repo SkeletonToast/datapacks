@@ -14,11 +14,11 @@ execute as @a run scoreboard players operation @s Tact = @s BaseTact
 execute as @a run scoreboard players operation @s SoulSigned = @s BaseSoul
 
 execute as @a run scoreboard players operation @s Vitality = @s VitalitySigned
-function math:absolute_value {score:Vitality}
+execute as @a run function math:absolute_value {score:"@s Vitality"}
 execute as @a run scoreboard players operation @s Mind = @s MindSigned
-function math:absolute_value {score:Mind}
+execute as @a run function math:absolute_value {score:"@s Mind"}
 execute as @a run scoreboard players operation @s Soul = @s SoulSigned
-function math:absolute_value {score:Soul}
+execute as @a run function math:absolute_value {score:"@s Soul"}
 
     # here if attribute limits actually directly change stats after all
     execute as @a[scores={sse.difficulty.attribute_limit=0..}] if score @s Strength > @s sse.difficulty.attribute_limit run scoreboard players operation @s Strength = @s sse.difficulty.attribute_limit
@@ -51,8 +51,7 @@ execute as @a run scoreboard players operation @s Tenacity = @s Vitality
         execute as @a run scoreboard players operation @s Tenacity /= #const.8 value
             execute as @a run scoreboard players set @s[scores={Tenacity=..-1}] Tenacity 0
         scoreboard players add @a Tenacity 12
-            execute as @a run scoreboard players operation @s[tag=Vitality_feat_3] Tenacity *= #const.3 value
-            execute as @a[tag=Vitality_feat_3] run function math:divide/int {score:Tenacity,div:2}
+            execute as @a[tag=Vitality_feat_3] run function math:percentage {score:"@s Tenacity",percentage:150}
 
 execute as @a[tag=Vitality_feat_1] run scoreboard players operation @s Fortitude = @s Tenacity
     execute as @a run scoreboard players operation @s Fortitude /= #const.2 value
@@ -106,7 +105,7 @@ execute as @a run scoreboard players remove @s generic_h 1000
 execute if score $sse.gamerule.scale_attributes true matches 1 as @a unless score @s generic_h matches -150..150 run function echoes:stats/scale_attribute/_main {score:generic_h}
 
 execute as @a run scoreboard players operation @s generic_h /= #const.5 value
-execute as @a run function math:divide/int {score:generic_h,div:10}
+execute as @a run function math:divide/int {score:"@s generic_h",div:10}
 execute as @a run scoreboard players operation @s Strength += @s generic_h
 execute as @a run scoreboard players operation @s Dexterity += @s generic_h
 

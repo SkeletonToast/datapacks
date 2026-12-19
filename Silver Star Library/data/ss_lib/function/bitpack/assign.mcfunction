@@ -1,7 +1,7 @@
 scoreboard players set @s generic_b 2
 $scoreboard players set @s generic_e $(id)
 $scoreboard players set @s ss_lib.bitpack.verify $(id)
-function math:power/score {base_score:generic_b,exponent_score:generic_e}
+function math:power/score {base_score:"@s generic_b",exponent_score:"@s generic_e"}
 
 # error catch
 execute unless score @s ss_lib.bitpack.verify matches 0..31 run tellraw @s "[Silver Star Library] An error has occurred while running the function ss_lib:bitpack/assign. The $(id) score must be between 0 and 30, inclusive."

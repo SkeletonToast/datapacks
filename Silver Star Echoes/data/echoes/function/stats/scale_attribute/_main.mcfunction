@@ -1,5 +1,5 @@
 $scoreboard players operation @s scale_modifier = @s $(score)
-function math:round/down/int {score:scale_modifier,round:2}
+function math:round/down/int {score:"@s scale_modifier",round:2}
 function parse:decimal {score:scale_modifier,function:"echoes:stats/scale_attribute/max_health",scale:0.001}
 function parse:decimal {score:scale_modifier,function:"echoes:stats/scale_attribute/step_height",scale:0.001}
 function parse:decimal {score:scale_modifier,function:"echoes:stats/scale_attribute/interaction_range",scale:0.001}
@@ -20,6 +20,6 @@ scoreboard players operation @s scale_modifier /= #const.5 value
 execute if score @s scale_modifier matches 1.. run function parse:decimal \
     {score:scale_modifier,function:"echoes:stats/scale_attribute/movement_speed",scale:0.001}
 
-function math:divide/int {score:scale_modifier,div:100}
+function math:divide/int {score:"@s scale_modifier",div:100}
 
 scoreboard players operation @s aegis_amplifier_max += @s scale_modifier

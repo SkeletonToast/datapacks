@@ -4,42 +4,6 @@ Echo Alchemist / The Alchemist / Elixir+ / Imperyal Alchemy / Crucible
     - this could be the thing that removes milk clearing effects
 Echo Dancer / Duelist's Dance / Movement+
 Firekeepers
-Elytra Nerf
-    - Changes elytra so that they can no longer be used to glide as normal, but you can crouch while falling to slow your descent.
-        - This greatly decreases your air drag, so you can still move quickly.
-    - You can also hold jump to slightly float upwards, while in midair.
-    - Also decreases damage from back attacks?
-        - Maybe make an enchantment for this
-
-## Elytra Rework
-- directional dashing
-- fixed gliding attributes bug
-    - prev gliding attributes could be applied and then not unapplied
-- no longer triggers while flying in creative
-- gliding with jump key
-- cooldown reduced
-
-## Elytra Rework Version 1.1
-Thank you for downloading Elytra Rework! This version brings a few new features and changes, and a few bug fixes.
-
-I hope you enjoy this update!
-
-### Directional Dashing
-Players can now directionally air-dash with Elytra. Now, instead of only being able to air-dash forward, players can air-dash in eight directions horizontally, and directly upward.
-
-The direction of air-dash is determined based on which of the four movement keys the player is inputting (usually out of WASD). The four cardinal directions will send them directly that way, with right and left sending them at a slightly upward angle. Air-dashing forward-right and forward-left will send the player mostly forward, and air-dashing backward-right and backward-left will send them mostly backward, but they do still send the player at a diagonal angle.
-
-Inputting jump in midair, without any movement keys, will launch the player straight up.
-
-### Gliding Changes
-Gliding is now a lot less strong, but also easier to execute. Previously, and when testing the new features, I found that it was very easy to cover long distances just by dashing straight up and then gliding, which felt like it made Elytra too strong. Now, gliding isn't as effective while ascending, and players' glide strength decays faster. However, players can also now hold jump to glide immediately after an air-dash, and they have better control over their horizontal motion sooner after releasing the glide key.
-
-Gliding with the jump key is quicker and easier, and offers more precision, but doesn't let players accrue as much speed as gliding with the crouch key. For covering distance, crouch-gliding is better, but for precision, jump-gliding is better.
-
-### General Changes / Fixes
-- Players now have less cooldown after dashing.
-- Players in creative mode will no longer trigger air-dashes and gliding while they are manually flying (as in, when you double-tap the jump key).
-- A bug has been fixed, that would previously cause gliding to sometimes last longer than intended.
 
 ## Elixir+
 Vanilla Effects
@@ -125,6 +89,16 @@ Add new ways to apply statuses to others
 
 Other General Changes
 - Milk no longer clears effects or statuses
+- partition elixir statuses library - move it into elixir+
+- change elixir so that applications have specific ids, so that you can only clear a SPECIFIC application if you want
+- maybe change it so that specific statuses can be "built up", for example in ds?
+- you could just run a separate function along with the original custom status function, and that would just automatically apply it / increase the amplifier when the player surpassed a certain amount of buildup
+- maybe partition all the advanced status configurations into a separate config file that you can just run once, so that you don't have like eleven different parameters for every single status load function
+- monolevel/polylevel
+- max amplifier, if polylevel
+    - alternatively, just say that functions with a maximum amplifier of 1 are monolevel. would be easier
+- positive/negative/neutral (whether the status is helpful or unhelpful)
+- player-exclusive?
 
 ## Talisman
 - Maybe rework talisman so that it also takes inputs for a source, and make it more compatible with any other datapack?
@@ -226,6 +200,26 @@ Changes
         - you could gather materials yourself, but it becomes worthwhile to pay somebody specialized to do it instead.
     - i think this would be better done by having some sort of more-permanent equivalent to Emblems, which lets you actually class into multiple professions
         - damn i really kind of made a perfect class system in cedarfell huh
+- make collision module for raycasts
+- make familiars module
+- make characters module
+- add soulsian subtitles for when you get a status effect
+- add proficiency /damage dealing when you enter combat MAYBE
+- add contagion enchantment
+    - spreads negative potion effects when you attack others
+    - maybe add this to elixir+ instead
+- make monster duplication use luck rates from nearby players
+- add morning and night autoteleporters, that send you back to wherever you activated them when the morning or night comes
+    - maybe this is part of portal stones
+- certain weapons do extra backstab weapons
+- relatedly, add covert weapon property
+    - in order for this to be useful in its own right, you'd have to also have some way to detect weapons on other players. maybe this is the assess skill?
+    - not 100% sure what this would do. see concealed weapon talisman for alternatives
+
+talismans
+- "concealed weapon"? it's a talisman until you're entered into combat with no weapons in your hotbar
+    - This could also just be like a combat art! you could equip any sidearm weapon (or maybe just any weight 1 weapon) with the "conceal" combat art, and then using it would equip it as a talisman
+- add some way to disable talisman effects for other players (havoc themed?)
 
 exhaustion
 - sources:
@@ -246,6 +240,7 @@ exhaustion
     
 funsies
 - cook up some starting loadouts (see new armor section on doc)
+    - definitely do this for the beta
 
 ## Echoes Concentration Stats
 - The Concentration system would be a system that adds additional effects based on which of the player's stats is the HIGHEST (excluding resolve). This would grant an effective feat, regardless of their actual level in that stat (though it might be wise to say you have to have at least 30 or something in the concentration stat). This would better reward people who are pursuing focused builds.
@@ -260,34 +255,27 @@ funsies
 - THE CONCENTRATION SYSTEM ONLY WORKS IF THEIR CONCENTRATION STAT IS SIGNIFICANTLY HIGHER THAN THEIR OTHER STATS.
 
 ## Armory
-- rename to "arsenal" that sounds way cooler
 - test attack speed cap to ensure functionality
 - come up with more efficient properties system
     - actually the nbt format is basically as efficient as i could hope for
-        - maybe the only change would be just get rid of the properties sub-heading?
-            - before: `weapon:{properties:{properties:['property1','property2'],active:['mainhand','hotbar']}}`
-            - after: `weapon:{properties:['property1','property2'],properties_active:['mainhand','hotbar']}`
-                - no idea if it would actually be any more efficient but it might look slightly cleaner? who knows
+    - maybe the only change would be just get rid of the properties sub-heading?
+        - before: `weapon:{properties:{properties:['property1','property2'],active:['mainhand','hotbar']}}`
+        - after: `weapon:{properties:{type:['property1','property2'],active:['mainhand','hotbar']}}`
+            - no idea if it would actually be any more efficient but it might look slightly cleaner? who knows
+            - maybe you could also change the properties.active list to be actual inventory slots. so you could just check to see if the weapon has the active data component, then execute a check function with the provided inventory slots
+                - `weapon:{properties:{type:['property1','property2'],active:['weapon.mainhand','hotbar.*']}}`
 
 ## Library
-- holy shit??? environment attribute number providers???? that's fucking huge are you kidding me
+- holy shit??? environment attribute number providers???? that's huge are you kidding me
 
 - change as many helper functions as you can so that they don't require a living executor to run
-
-- test to see if "null" works as an invalid function, or if it will cause compilation errors
-    - works! probably still good practice to just have a null function
-
-- Elixir changes
-  - partition elixir statuses library - move it into elixir+
-  - change elixir so that applications have specific ids, so that you can only clear a SPECIFIC application if you want
-  - maybe change it so that specific statuses can be "built up", for example in ds?
-    - you could just run a separate function along with the original custom status function, and that would just automatically apply it / increase the amplifier when the player surpassed a certain amount of buildup
-  - maybe partition all the advanced status configurations into a separate config file that you can just run once, so that you don't have like eleven different parameters for every single status load function
-    - monolevel/polylevel
-    - max amplifier, if polylevel
-      - alternatively, just say that functions with a maximum amplifier of 1 are monolevel. would be easier
-    - positive/negative/neutral (whether the status is helpful or unhelpful)
-    - player-exclusive?
+    - it is also worth considering, though, that some of these functions would be used to run a function as an entity, so it might be useful to keep the executor
+        - this would be pretty guaranteed though. just run the helper function as an entity and whatever the output function is will run as the executor
+- relatedly, change functions to use the return function, so you can just return them to whatever data value you want
+    - and change all current instances of return fail to return a success if applicable, just for good practice
+- change parameter names to be simpler, for example, change output_score to just output where applicable
+    - i am assuming that anybody using this developer library can figure out what to do.
+- relatedly, maybe add little blurbs in functions that notes what the input macros do, so even if people aren't sure/don't have access to the documentation, they can figure out what they need to pass and what they need to be
 
 - NEW PARSE FUNCTION!!!
     - lets you specify the amount of inputs, and will recur and output those one by one into the final function as "value1", "value2", etc.
@@ -296,11 +284,9 @@ funsies
         - until you find a use for this new function, probably just do that
 - have some equivalent function that lets you compute accurate attribute multipliers, instead of adding flat values
 - make interval function, that you run every tick, and will run your specified command if GameTime is on a certain interval
-- maybe overhaul to use return more
-- change all instances of return fail to return a success if applicable
 - add decimal multiplication function
     - scale must be the same for all inputs
-    - inputs: base, factor, and "e" (10e(e)), so 0 means it's a scale of 1, 1 means a scale of 10, -1 means a scale of 0.1
+    - inputs: base, factor, and "e" (10^(e)), so 0 means it's a scale of 1, 1 means a scale of 10, -1 means a scale of 0.1
         - this is the scale at which the scores are represented. if the score value is 15 and it represents 1.5, the scale is 10, so e is 1
     - formula would be: base * factor / 10e$(e)
 - add general scores that store ssids, that allow you to store entity relationships beyond what is stored in vanilla (like player targets) (maybe call these urids? come up with some name for it)
@@ -323,155 +309,28 @@ funsies
 - add some kind of pulse healing? could just be neat, idk if i'd ever use it
     - i mean a function that instantly heals a certain amount, but it'd allow increments less than instant_health
 - add actionbar system to github feature breakdown
+- add dev functions to pulse remove components and then restore them, like glider or interactable, so people can like force-stop them. for interactable, if you can, only restore it when the interact key is no longer being input
+- change parse to be able to return values thru parsing
+- change run functions to not need an executing entity
 
 NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to running the function through other functions! invoking a circle by calling a function works fine, but NOT when calling it through a parse function, even if the final circle does not even use the parsed score. calling it through multiple functions also works fine, so either it's something with the parse function specifically, or maybe just something else about passing macros. no idea. LOOK INTO THIS!!!
-    Another note: It seems to be something with the nodes. Running multiple instances of circle draw doesn't give any error unless the node counts are DIFFERENT. maybe the nodes are just not getting cleared between instances?
+    - Another note: It seems to be something with the nodes. Running multiple instances of circle draw doesn't give any error unless the node counts are DIFFERENT. maybe the nodes are just not getting cleared between instances?
 
-## Library Update
-- ssid now creates storage location
-- ssids 0-999 are now reserved when using ssid:request, not just 0-99
-  - this is bypassed if the requesting entity has ssl permissions of 5 or higher
-- introduction of track_data function
-- if somebody with a pre-existing SSID executes ssid:request, and it succeeds, it will now reset the pre-existing SSID and copy over all data (from SSID itself, at least)
-- changed elixir to use data path header
-  - all elixir data is now tracked and will be copied over to new ssids
-- please note: ssid:request should be executed by individuals, so it'll most likely only be invoked through the in-game text box, but ssid:reserve should be executed in the datapack itself, as a way to auto-reserve ssids for datapack creator(s) and friends
-- new ssid api functions, renamed functions
-- execute module (not done yet)
-    - target urid
-    - positioned_range gamerule
-- phantom parsing
-- circle node counting change
-- elixir advancement added
-- update to gamerule defaults
-- changes to descending predicates (changed min vertical speed to max)
-- interval functions
-- distance function
+# library update
+- digit counter now takes `input` and `output` macros instead of `input_score` and `output_score`
+- digit counter `input` is now selector and score, instead of just score
+    - digit counter `input` macro has been renamed to `score` for consistency across functions
+- absolute value now takes `score` input as selector and score, not just scoreboard objective
+- math power functions will now set the score to 0 if the exponent is negative, and 1 if the exponent is equal to 0
+- fixed chance:score so that it actually asks for the correct input macros
+- constants (-)1000, (-)10000, (-)100000, and (-)1000000 are now defined by default
 
-## Major Changes
-**Elixir**
-- With the changes in this update, it is very important that the `ss_lib:_load` function is called BEFORE all instances of `elixir:custom/load_status`, `elixir:custom/load_status_max_amplifier`, and `elixir:custom/monolevel/load_status`. It must be called before all custom load status functions. Otherwise, Elixir will not have the correct count of total statuses, which messes up calculations elsewhere.
-
-**Score Parse Module**
-- ALL FUNCTIONS HAVE BEEN RENAMED. This change is intended to make SPM more legible, more clear in its functionality, and generally better-organized. Summary:
-    - Functions ending in "_with_macros" are now contained in their own `parse:macros/` directory, and no longer end with "_with_macros".
-    - I would imagine nobody was referencing them directly, but the internal functions have been partitioned as well, into `parse:internal/`.
-    - Functions no longer have "score" in their name. It's a bit redundant, and does nothing but make the function names longer. I am assuming that everybody who uses SPM knows that they're parsing a score.
-    - `parse:score_unended` and sister functions have been renamed to follow the convention of `parse:simple`.
-    - `parse:score` and sister functions have been renamed to follow the convention of `parse:complex`.
-- A full list of changed function names is below:
-    - `parse:score_unended` -> `parse:simple`
-    - `parse:score_unended_with_macros` -> `parse:macros/simple`
-    - `parse:score_append` -> `parse:append`
-    - `parse:score_prepend` -> `parse:prepend`
-    - `parse:score` -> `parse:complex`
-    - `parse:score_with_macros` -> `parse:macros/complex`
-    - `parse:score_increment` -> `parse:internal/increment`
-    - `parse:score_recur` -> `parse:internal/recur`
-- The old functions are no longer supported, but will be included in THIS PATCH ONLY in order to facilitate a smooth transition. This means, they're still in the code, they will just be removed next patch.
-
-**Fetch Functions**
-- `ss_lib:fetch/coordinates` now assigns the xcoord, ycoord, and zcoord scores.
-- `ss_lib:fetch/coordinates_precise` has been added, which assigns the xcoord_precise, ycoord_precise, and zcoord_precise scores.
-    - It takes an extra input: `$(scale)`, which is the scale of the scores.
-
-### New Functions
-This update adds a few new functions, namely:
-    - `ss_lib:distance`
-    - `ss_lib:interval/global`
-    - `ss_lib:interval/entity`
-    - `ss_lib:interval/score`
-
-**Distance**
-`ss_lib:distance` is used to calculate and return the distance between two entities. It takes only two inputs: `$(target)` and `$(scale)`. The executing entity is assumed to be one of the two entities (since the function returns, so it's pretty easy to just execute this function as some entity), and `$(target)` is a selector for the SINGLE entity that is targeted by this function. It must only select on single entity.
-
-As for `$(scale)`, it's a float representing the scale at which the coordinates are fetched. It is important to note that this behaves slightly differently than it might appear. This value is used as the scale when fetching the targets' coordinate scores, but it is then used as a DIVISOR for the remainder of calculations. For example, a `$(scale)` of 100 will fetch the scores at a 100x scale, but the returned value will be at (1/100)x scale.
-
-I don't often actually return values from functions, so have fun with this one. The returned value exists as output, which can be captured by `execute store` or similar commands.
-
-**Interval**
-All `ss_lib:interval/...` functions take two input parameters: `$(interval)` and `$(run)`. `$(interval)` is an integer representing the amount of ticks between intervals, for example, a value of 20 would trigger the specified command on every 20 tick interval. `$(run)` is, of course, the command to be run on these intervals.
-
-`ss_lib:interval/global` performs a command ONLY if it falls on a certain global tick interval. For example, an `$(interval)` of 40 would only run the function if the global tick timer was on a 40 tick interval, that is to say, it is a multiple of 40.
-
-`ss_lib:interval/entity` does the same thing, but based on the Age score of the executing entity.
-
-`ss_lib:interval/score` does the same basic thing, of course, but this function lets you reference any score for any entity. It takes two additional input parameters: `$(target)` and `$(score)`. `$(target)` is a selector, `$(score)` is a scoreboard objective. This is the value that's used for the interval check.
-
-### Score Parse Module
-**Please see the Major Changes section if you haven't already.**
-
-Decimal with Macros
-- Relatedly to last patch, another massive change has been made to SPM: The introduction of the `parse:macros/decimal` function. This function allows you to effectively pass macros through the `parse:decimal` function.
-- As well as covering most use cases for `parse:macros/simple`, `parse:complex`, and `parse:macros/complex`, this also means that `parse:macros/simple` is DRASTICALLY more performance-intensive.
-- `parse:macros/decimal` functions the same way as `parse:decimal`, it just now takes the `$(macros)` input parameter, which is the same as it's always been.
-- This also means means that basically the only use case I had left for the original SPM code is gone. Which is good! This new code is significantly more flexible and performance-intensive. It is a bit sad to see that code, which was really the first notable datapack project I ever worked on, become mostly obsolete, though.
-- Of course, the other functions will still be maintained. Even if I personally don't currently use them, they still definitely have use cases that aren't covered just by `parse:decimal` and `parse:macros/decimal`.
-
-Phantom Player Parsing
-- Equivalent functions now exist for parsing scores from "phantom players", as in, fake player usernames that don't refer to real players, that are just used to store scores. A good example for this is the `$moon_phase` phantom player. No player is named `$moon_phase` (since you can't start a valid Minecraft username with a dollar sign), so this "phantom player" just stores the value of the current moon phase.
-- These functions are stored in a separate `parse:phantom/` directory. All new functions are below:
-    - `parse:phantom/simple`
-    - `parse:phantom/macros/simple`
-    - `parse:phantom/complex`
-    - `parse:phantom/macros/complex`
-    - `parse:phantom/decimal`
-    - `parse:phantom/macros/decimal`
-    - `parse:phantom/prepend`
-    - `parse:phantom/append`
-- All of these functions take the same input parameters as their non-phantom counterparts, as well as `$(target)`. This is the "name" of the phantom player you want to draw from, for example, "`$moon_phase`".
-
-### Elixir
-**Please see the Major Changes section if you haven't already.**
-
-- Elixir now adds a single advancement, called "Where The Hell Am I". This advancement is obtained by having ALL elixir statuses applied at the same time. This adjusts according to all statuses that are created through Elixir, so be aware that if you have multiple datapacks that add Elixir statuses, you will need to have all of them active to get the advancement.
-    - This only counts statuses that have been initialized in the current session, so it will adjust appropriately every time datapacks are reloaded.
-- Elixir data storage now uses the "data" prefix, so that it's easier to select all data. This means that, previously, data would be stored under, for example, `elixir:12345 elixir.lightweight.1.amplifier`. It is now stored under `elixir:12345 data.elixir.lightweight.1.amplifier`.
-- An issue has been fixed, that was preventing `elixir:clear_all_statuses` from correctly functioning.
-- A few new statuses have been added: Deep Wounds, Immunity, and Occlusion (`deep_wounds`, `immunity`, and `occlusion`, all under the `elixir` source.) All three are monolevel statuses.
-    - Deep Wounds will prevent the affected entity from healing, from any source. It constantly reads their health, and if it has increased since the last tick, it will deal "true" (unavoidable) damage that brings them back down to their previous level of health.
-    - Immunity prevents the affected entity from having any statuses or potion effects active, positive or negative.
-    - Occlusion is like a more thorough Blindness effect, which almost fully covers the affected entity's screen.
-- At some point soon, all of these effects will be moved to their own datapack, which will also create in-game ways to acquire these effects.
-
-### SSIDs
-API Functions
-- A handful of API functions are now provided, to help developers interact with the SSID module. They are: `ssid:api/copy_data` and `ssid:api/track_data`.
-    - `ssid:api/copy_data` is used when you want to copy over SSID-based storage between two locations. It takes only two input parameters: `$(namespace)` and `$(path)`. The namespace is your datapack's identifier, such as "elixir", and the path is the storage path you want to affect. The function will copy all data stored under the player's previous SSID into the new SSID storage, and clear the old data location.
-    - `ssid:api/track_data` is a much easier way to achieve the above. This is a function that should be run every tick, that will automatically copy over players' SSID storage if their SSID changes.
-
-Other Changes
-- The `ssid:verify` function has been moved, and is now referenced by `ssid:internal/verify`. The `ssid:verify` function, which is invoked by `ssid:assign` and `ssid:request`, now writes the entity's UUID to storage, in the location `ssid:(ssid) data.UUID`.
-
-### Execute Module
-SSL now has the Execute module, which is intended to expand on the vanilla capabilities of the /execute command, allowing for more complex command execution. It has three sub-modules:
-- `execute:anchored/`
-- `execute:on/`
-- `execute:positioned/`
-
-All functions take `$(run)` as an input parameter (along with others, dependent on the function). This should be the FULL command that is run after being put through the execute module.
-
-**Subfunctions**\
-Anchored
-- `execute:anchored/body` executes the specified command anchored at a position halfway between the executor's eyes, and feet.
-
-On
-- `execute:on/target` executes the specified command AS the player most recently damaged by the player executing the function.
-- `execute:on/targets` executes the specified command as ALL eligible players that have been damaged by the executor.
-- `execute:on/nonplayer/target` and `execute:on/nonplayer/targets` do the same, but ONLY target non-player entities.
-    - The reason it's split up between player and nonplayer is that it's more performance-intensive to calculate the target if it's not a player.
-
-Please note: all of the "on" functions ONLY target entities that the executor has damaged in the last five seconds. This five-second limit is meant to help achieve parity with vanilla, as executing a command `on attacker` will only target entities that have attacked the executor in the last five seconds.
-
-Positioned
-- `execute:positioned/over/floor` executes the function at the y-value just above the closest solid block below the executing position. In other words, it finds the "floor" of wherever it's being executed from and executes on top of it.
-- `execute:positioned/under/ceiling` executes the function, you guessed it, just below the "ceiling". It checks for the closest solid block above the executing position, and executes right under it.
-
-### Gamerules
-- The value of custom gamerules can now be changed by those with SSL permissions levels of 5 or higher.
-    - This means that the ssl.permissions.level score now does have actually potentially dangerous effects if it's unregulated. By default, players never receive a permissions level score of any higher than 1, so if none of your datapacks change it, you should still be fine. Just MAKE SURE that it remains unchanged.
-- Fixed an issue where range-based gamerules were not being initialized with the correct default value. They now initialize the phantom player `$<source>.gamerule.<gamerule>`'s `value` score with the value specified by `$(default)` in `gamerule:custom/load`.
-
-### Other Changes
-- The Circle module (still in very early development) now counts individual nodes differently. Instead of starting with the highest-numbered node and counting backwards, it starts at 0 and counts up. This means that you can reference the `circle.node` score to cause unique behavior based on which node is being created.
-- The predicates `ss_lib:is/descending` and `ss_lib:is/rapidly_descending` have been updated to be more accurate.
+- changed a bunch of functions so that their input score is now a selector AND score, not just a scoreboard objective
+    - digit counter
+    - absolute value
+    - math:even
+    - percentage functions
+    - rounding
+    - division
+    - powers
+    - basically every math function

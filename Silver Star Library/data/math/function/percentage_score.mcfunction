@@ -1,3 +1,3 @@
-$scoreboard players operation @s generic_p = @s $(percentage_score)
-$scoreboard players operation @s $(base_score) *= @s generic_p
-$function math:divide/int {score:$(base_score),div:100}
+$scoreboard players operation $math generic_a = $(percentage_score)
+$scoreboard players operation $(base_score) *= $math generic_a
+$function math:divide/int {score:"$(base_score)",div:100}

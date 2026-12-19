@@ -31,6 +31,8 @@ function gamerule:custom/tick_bool {source:sse,gamerule:ambient_particles}
 function gamerule:custom/tick_bool {source:sse,gamerule:hungry_damage_reduction}
 function gamerule:custom/tick_bool {source:sse,gamerule:elytra_boosting}
 function gamerule:custom/tick_bool {source:sse,gamerule:scale_attributes}
+function gamerule:custom/tick_bool {source:sse,gamerule:sparrow_elytra_scaling}
+function gamerule:custom/tick_bool {source:sse,gamerule:epr_scaling}
 # function gamerule:custom/tick_bool {source:sse,gamerule:aegis_self_visibility}
 # function gamerule:custom/tick_bool {source:sse,gamerule:aegis_visibility}
 # function gamerule:custom/tick_bool {source:sse,gamerule:attack_buff_visibility}

@@ -1,1 +1,1 @@
-$execute if score @s $(score) matches ..-1 run scoreboard players operation @s $(score) *= #const.-1 value
+$execute if score $(score) matches ..-1 run scoreboard players operation $(score) *= #const.-1 value

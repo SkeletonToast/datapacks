@@ -37,6 +37,8 @@ scoreboard objectives add ssl.permissions_level dummy
 # PLEASE NOTE: these permissions groups are not hard-coded, but I strongly suggest that, if you do use this permissions score, you stick to associating these levels to these groups of people. If you'd rather not, I suggest you just create your own permissions score.
     # If you still want compatibility with SSL permissions, just set your own permission score based on whatever the player's SSL permission score is. For example, if your "moderator" permissions level is 80, maybe all players with SSL permissions of 4 or higher will have their other permission score automatically set to 80.
 
+function ss_lib:internal/reset_phantom_scores
+
 scoreboard objectives add generic_a dummy
 scoreboard objectives add generic_b dummy
 scoreboard objectives add generic_c dummy
@@ -85,7 +87,7 @@ scoreboard objectives add parse_score_append_position dummy
 scoreboard objectives add parse_score_prepend_position dummy
 scoreboard objectives add parse_score_input dummy
 
-scoreboard objectives add digit_counter dummy
+# scoreboard objectives add digit_counter dummy
 
 # health / food
 scoreboard objectives add Health dummy
@@ -212,8 +214,6 @@ scoreboard objectives add ssid.tracked dummy
 scoreboard objectives add set_ssid trigger
 
 function ss_lib:load_constants
-scoreboard players set #const.MAX value 2147483647
-scoreboard players set #const.MIN value -2147483647
 
 # scheduled functions
 schedule function ss_lib:scheduled/10t 10t

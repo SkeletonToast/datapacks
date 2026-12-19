@@ -1,1 +1,1 @@
-$function parse:macros/simple {score:ssid.tracked,function:"ssid:begin_copy",macros:"namespace:'$(namespace)',path:'$(path)'"}
+$function parse:macros/simple {score:ssid.tracked,function:"ssid:begin_copy",macros:"source:'$(source)',path:'$(path)'"}

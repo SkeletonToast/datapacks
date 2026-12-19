@@ -1,3 +1,6 @@
+execute if score $sse.gamerule.elytra_scaling true matches 0 run return fail
+execute if score $sparrow.elytra.installed value matches ..0 run return fail
+
 scoreboard players operation @s generic_m = @s sparrow.dash.charges_maximum
 
 scoreboard players operation @s generic_a = @s Mind

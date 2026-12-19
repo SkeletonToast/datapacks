@@ -64,4 +64,4 @@ scoreboard players set @a[scores={riposte_damage_blocked=1..}] riposte_damage_bl
 execute as @a[scores={riposte_timer=0}] run attribute @s attack_damage modifier remove ss_enchants:riposte.attack_damage
 
 # gun damage reduce
-scoreboard players set @s gun_base_damage 0
+scoreboard players set @s gun_base_damage 1000

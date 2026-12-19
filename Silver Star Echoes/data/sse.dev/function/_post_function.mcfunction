@@ -7,7 +7,7 @@ function ss_lib:fetch/attack_speed {s:"@a[tag=InCombat]",scale:100,bypass_check:
 
 execute as @a[tag=InCombat] run scoreboard players operation @s generic_t = @s AttackDamage
     execute as @a[tag=InCombat] run scoreboard players operation @s generic_t *= @s AttackSpeed
-    execute as @a[tag=InCombat] run function math:divide/int {score:generic_t,div:10000}
+    execute as @a[tag=InCombat] run function math:divide/int {score:"@s generic_t",div:10000}
 
 # residuals
 execute as @a[tag=InCombat] run scoreboard players operation @s generic_a = @s AttackDamage

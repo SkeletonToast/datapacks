@@ -1,4 +1,4 @@
-scoreboard players remove @s generic_e 1
-$scoreboard players operation @s $(base_score) *= @s generic_b
+scoreboard players remove $math generic_e 1
+$scoreboard players operation $(base_score) *= $math generic_b
 
-$execute as @s[scores={generic_e=1..}] run function math:power/recur {base_score:"$(base_score)"}
+$execute if score $math generic_e matches 1.. run function math:power/recur {base_score:"$(base_score)"}

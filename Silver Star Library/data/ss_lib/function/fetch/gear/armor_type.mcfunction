@@ -63,5 +63,5 @@ scoreboard players operation @s generic_a += @s LeggingsType
 
 scoreboard players operation @s generic_a += @s BootsType
 
-function math:divide/int {score:generic_a,div:4}
+function math:divide/int {score:"@s generic_a",div:4}
 scoreboard players operation @s ArmorType = @s generic_a

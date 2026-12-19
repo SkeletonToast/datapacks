@@ -14,8 +14,8 @@ execute as @a[scores={ItemSelected=0,proficiency_normalized=1..},tag=InCombat] r
 scoreboard players operation @a[scores={WeaponType=1..6,proficiency=1..},tag=InCombat,tag=Dexterity_feat_2] generic_d = @s proficiency_dex
 
 execute as @a[scores={WeaponType=1..6,proficiency=1..},tag=InCombat,tag=Dexterity_feat_2] unless score @s sse.difficulty matches 2 run \
-        function math:divide/int {score:generic_d,div:100}
+        function math:divide/int {score:"@s generic_d",div:100}
 execute as @a[scores={WeaponType=1..6,proficiency=1..},tag=InCombat,tag=Dexterity_feat_2] unless score @s sse.difficulty matches 2 run \
-        function math:divide/int {score:generic_d,div:10}
-execute as @a[scores={WeaponType=1..6,proficiency=1..},tag=InCombat,tag=Dexterity_feat_2] unless score @s sse.difficulty matches 2 run function parse:decimal \
-        {score:generic_d,scale:0.01,function:"echoes:player/combat/proficiency/apply_speed"}
+        function math:divide/int {score:"@s generic_d",div:10}
+execute as @a[scores={WeaponType=1..6,proficiency=1..},tag=InCombat,tag=Dexterity_feat_2] unless score @s sse.difficulty matches 2 run function \
+        parse:decimal {score:generic_d,scale:0.01,function:"echoes:player/combat/proficiency/apply_speed"}

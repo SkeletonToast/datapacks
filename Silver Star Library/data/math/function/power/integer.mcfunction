@@ -1,2 +1,2 @@
-$scoreboard players set @s generic_e $(exponent)
+$scoreboard players set $math generic_a $(exponent)
 $function math:power/main {base_score:"$(base_score)"}

@@ -9,7 +9,7 @@ tellraw @s [{"text":"❖ Proficiency: ","color":"gray"},{"score":{"name":"@s","o
 function parse:decimal {score:proficiency,scale:0.01,function:"sse.dev:proficiency_output_1"}
 
 function ss_lib:fetch/attack_damage {s:"@s",scale:1000,bypass_check:true}
-function math:divide/int {score:AttackDamage,div:10}
+function math:divide/int {score:"@s AttackDamage",div:10}
 function parse:decimal {score:AttackDamage,scale:0.01,function:"sse.dev:proficiency_output_2"}
 
 tellraw @s [""]
