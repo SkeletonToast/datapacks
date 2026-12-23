@@ -1,13 +1,6 @@
-# scoreboard players set $strength player_motion.api.launch 212
-# execute unless predicate ss_lib:input/right unless predicate ss_lib:input/left run scoreboard players set $strength player_motion.api.launch 300
-    scoreboard players operation $strength player_motion.api.launch = @s boost_fuel
-    execute if score $strength player_motion.api.launch matches ..99 run scoreboard players set $strength player_motion.api.launch 100
-# execute unless predicate ss_lib:input/right unless predicate ss_lib:input/left at @s anchored eyes run function player_motion:api/launch_looking
+scoreboard players operation $strength player_motion.api.launch = @s boost_fuel
+execute if score $strength player_motion.api.launch matches ..99 run scoreboard players set $strength player_motion.api.launch 100
 execute at @s anchored eyes run function player_motion:api/launch_looking
-    # execute if predicate ss_lib:input/right run scoreboard players set $strength player_motion.api.launch 1000
-    # execute if predicate ss_lib:input/left run scoreboard players set $strength player_motion.api.launch 1000
-# execute if predicate ss_lib:input/right at @s anchored eyes facing ^-10 ^ ^-1 run function player_motion:api/launch_looking
-# execute if predicate ss_lib:input/left at @s anchored eyes facing ^10 ^ ^-1 run function player_motion:api/launch_looking
 
 function echoes:player/elytra_scaling/sprint_boost_particles
 

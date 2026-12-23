@@ -59,11 +59,11 @@
 # super jumping
     execute if score @s SuperSprintTime >= @s SurgeSprintThreshold run tag @s[tag=SurgeSprintEligible,scores={Dexterity=70..,OnGround=1}] add SurgeJumpEligible
     tag @s[predicate=ss_lib:is/swimming] remove SurgeJumpEligible
-    execute as @s[tag=SurgeJumpEligible,predicate=ss_lib:input/jump] run scoreboard players operation @s SuperSprintTime = @s SurgeSprintThreshold
-        execute as @s[tag=SurgeJumpEligible,predicate=ss_lib:input/jump] run scoreboard players operation @s SuperSprintTime /= #const.2 value
-    execute as @s[tag=SurgeJumpEligible,predicate=ss_lib:input/jump] run scoreboard players set $strength player_motion.api.launch 10000
-    execute as @s[tag=SurgeJumpEligible,predicate=ss_lib:input/jump] at @s anchored eyes run function player_motion:api/launch_looking
-    tag @s[predicate=ss_lib:input/jump] remove SurgeJumpEligible
+    execute as @s[tag=SurgeJumpEligible,scores={input.jump=1..}] run scoreboard players operation @s SuperSprintTime = @s SurgeSprintThreshold
+        execute as @s[tag=SurgeJumpEligible,scores={input.jump=1..}] run scoreboard players operation @s SuperSprintTime /= #const.2 value
+    execute as @s[tag=SurgeJumpEligible,scores={input.jump=1..}] run scoreboard players set $strength player_motion.api.launch 10000
+    execute as @s[tag=SurgeJumpEligible,scores={input.jump=1..}] at @s anchored eyes run function player_motion:api/launch_looking
+    tag @s[scores={input.jump=1..}] remove SurgeJumpEligible
     tag @s[scores={OnGround=0}] remove SurgeJumpEligible
 
 # hunger

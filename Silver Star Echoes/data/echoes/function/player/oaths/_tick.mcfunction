@@ -20,6 +20,7 @@ execute as @a[team=ritesmaiden] unless score @s character.gender matches 1 run t
     # haligsect - big mind buff, better health regen
     scoreboard players add @a[scores={sse.oath=1}] Mind 5
     execute as @a[scores={sse.oath=1}] if score @s aegis_amplifier >= @s aegis_amplifier_max run scoreboard players operation @s aegis_timer_max /= #const.2 value
+    # also add something about attacking an undead enemy gives you a damage boost or something
 
 # ichor imperya
 scoreboard players set @a[team=imperyal] sse.oath 2
@@ -30,7 +31,11 @@ scoreboard players set @a[team=praetor] sse.oath 2
 
 # angel hunters
 scoreboard players set @a[team=red_gold] sse.oath 3
+    # heals damage when attacking someone's aegis
+    execute as @a[scores={sse.oath=3}] if score @s aegis_amplifier >= @s aegis_amplifier_max run scoreboard players add @s Vitality 10
+
 scoreboard players set @a[team=black_gold] sse.oath 4
+    # taking ichor damage heals regular damage
 
 # overgrowth
 scoreboard players set @a[team=lonwood] sse.oath 5
@@ -82,9 +87,13 @@ scoreboard players set @a[team=student_scribe] sse.oath 8
 # ashengard
 scoreboard players set @a[team=ashengard] sse.oath 9
 scoreboard players set @a[team=revenant] sse.oath 9
+    # something related to revenancy?
+    scoreboard players operation @a[scores={sse.oath=9}] sse.respawn.retention_level *= #const.2 value
 
 # entertainers
 scoreboard players set @a[team=entertainer] sse.oath 10
+    # rallying is more effective
+    scoreboard players operation @a[scores={sse.oath=10}] sse.Charm *= #const.2 value
 
 # orderkeepers
 scoreboard players set @a[team=orderkeeper] sse.oath 11

@@ -16,10 +16,10 @@ scoreboard players set @s[scores={strafe_input=0,StrafeTime=1..}] StrafeTime 0
 scoreboard players add @s[scores={StrafeTime=..-1}] StrafeTime 1
 
 scoreboard players set @s strafe_direction 0
-scoreboard players set @s[scores={strafe_input=1},predicate=ss_lib:input/right] strafe_direction 1
-scoreboard players set @s[scores={strafe_input=1},predicate=ss_lib:input/backward] strafe_direction 2
-scoreboard players set @s[scores={strafe_input=1},predicate=ss_lib:input/left] strafe_direction 3
-    # scoreboard players set @s[scores={strafe_flag=3},predicate=ss_lib:input/forward] strafe_flag 0
+scoreboard players set @s[scores={strafe_input=1,input.right=1..}] strafe_direction 1
+scoreboard players set @s[scores={strafe_input=1,input.backward=1..}] strafe_direction 2
+scoreboard players set @s[scores={strafe_input=1,input.left=1..}] strafe_direction 3
+    # scoreboard players set @s[scores={strafe_flag=3,input.forward=1..}] strafe_flag 0
 
 # set flag to 1 and timer to -5 if player has any input with flag = 0
     # flag = 1 means player has pressed the strafe key the first time

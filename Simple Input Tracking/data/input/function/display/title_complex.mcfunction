@@ -4,10 +4,10 @@ scoreboard players set #const.20 value 20
 scoreboard players set #const.100 value 100
 
 # assigning
-$scoreboard players operation @s input.$(input).b1 = @s input.$(input).buffer
-$scoreboard players operation @s input.$(input).r1 = @s input.$(input).residual
-$scoreboard players operation @s input.$(input).b2 = @s input.$(input).buffer
-$scoreboard players operation @s input.$(input).r1 = @s input.$(input).residual
+$scoreboard players operation @s input.$(input).b1 = @s input.$(input).down
+$scoreboard players operation @s input.$(input).r1 = @s input.$(input).up
+$scoreboard players operation @s input.$(input).b2 = @s input.$(input).down
+$scoreboard players operation @s input.$(input).r1 = @s input.$(input).up
 
 # calculating
 $scoreboard players operation @s input.$(input).b1 /= #const.20 value

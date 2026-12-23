@@ -66,9 +66,9 @@ execute store result score @s generic_h run attribute @s scale get 100
             execute if score @s sse.gamerule.smooth_sprinting matches 1 as @s[scores={StrafeTime=1..}] if score @s generic_attribute > @s generic_c run scoreboard players operation @s generic_attribute = @s generic_c
 
             # super sprinting
-            execute as @s[tag=SurgeSprintEligible] if score @s SuperSprintTime >= @s SurgeSprintThreshold if predicate ss_lib:input/forward unless predicate ss_lib:input/sprint run function echoes:stats/movement/super_sprint
-            execute as @s[scores={SprintTime=40..,sse.Hunger=..3,SneakTime=0}] if predicate ss_lib:input/sprint run function echoes:stats/movement/super_sprint
-            execute as @s[scores={StrafeTime=20..,SprintTime=0,SneakTime=0}] if predicate ss_lib:input/sprint run function echoes:stats/movement/super_sprint
+            execute as @s[tag=SurgeSprintEligible,scores={input.forward=1..,input.sprint=..0}] if score @s SuperSprintTime >= @s SurgeSprintThreshold run function echoes:stats/movement/super_sprint
+            execute as @s[scores={SprintTime=40..,sse.Hunger=..3,SneakTime=0,input.sprint=1..}] run function echoes:stats/movement/super_sprint
+            execute as @s[scores={StrafeTime=20..,SprintTime=0,SneakTime=0,input.sprint=1..}] run function echoes:stats/movement/super_sprint
             scoreboard players set @s[tag=!SuperSprinting] SuperSprintTime 0
 
         # diseligibility
@@ -117,8 +117,8 @@ execute store result score @s generic_h run attribute @s scale get 100
     function math:divide/int {score:"@s generic_attribute",div:2}
     scoreboard players set @s[scores={sse.Hunger=10..}] generic_attribute 0
         scoreboard players set @s[scores={generic_attribute=..-1}] generic_attribute 0
-        scoreboard players set @s[tag=!InCombat,predicate=!ss_lib:input/sprint,predicate=!ss_lib:input/sneak] generic_attribute 0
-        scoreboard players set @s[tag=InCombat,predicate=!ss_lib:input/sneak] generic_attribute 0
+        scoreboard players set @s[tag=!InCombat,scores={input.sprint=..0,input.sneak=..0}] generic_attribute 0
+        scoreboard players set @s[tag=InCombat,scores={input.sneak=..0}] generic_attribute 0
         execute if score $sse.gamerule.combat_jump_scaling true matches 0 unless score @s SuperSprintTime matches 1.. run scoreboard players set @s[tag=InCombat] generic_attribute 0
     execute unless score @s generic_attribute = @s dex_jump_strength run function parse:decimal \
         {score:"@s generic_attribute",scale:0.01,function:"echoes:stats/set/jump_strength"}
@@ -207,7 +207,7 @@ execute store result score @s generic_h run attribute @s scale get 100
 # camera_distance: +(Tact - 10) / 5
     scoreboard players set @s generic_attribute 0
     scoreboard players operation @s generic_attribute = @s tact_attributes
-    execute on vehicle on passengers run scoreboard players operation @s[predicate=ss_lib:input/jump] generic_attribute = @s tact_attributes
+    execute on vehicle on passengers run scoreboard players operation @s[scores={input.jump=1..}] generic_attribute = @s tact_attributes
         scoreboard players remove @s generic_attribute 10
         scoreboard players operation @s generic_attribute *= #const.2 value
         scoreboard players set @s[scores={generic_attribute=..2}] generic_attribute 0

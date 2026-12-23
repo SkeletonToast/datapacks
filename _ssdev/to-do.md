@@ -5,6 +5,14 @@ Echo Alchemist / The Alchemist / Elixir+ / Imperyal Alchemy / Crucible
 Echo Dancer / Duelist's Dance / Movement+
 Firekeepers
 
+## input tracking
+- just a sort of note, you can check for double clicks by checking if the residual is under a certain amount when the buffer is 0
+
+## epr update
+- directional dashing has new behavior if multiple conflicting movement keys are held
+    - if opposite movement keys are held, they just both cancel out
+- dashing can no longer be done while on a climbable block
+
 ## Elixir+
 Vanilla Effects
 - Absorption
@@ -143,7 +151,11 @@ Priority
 - exhaustion
 
 Changes
+- cool healing idea, expend one level (or a set amount of points) by double tapping right and left at the same time, and it heals like a heart
+- let skeletons mount nearby spiders
+    - maybe just a new mob, like a zombie cavalier? could mount a bunch of different stuff
 - maybe think of fun new features for monarch mode
+- why do guns do so little damage??? this is not correct
 - let certain raiders use guns instead of crossbows lol
     - maybe captains?
 - relatedly maybe have a random chance for raiders to attack you at sea
@@ -152,6 +164,8 @@ Changes
     - think of proficiency
 - figure out a system for oath relations / rallying
 - finish oath effects
+- track player "attendance" over a month, and use it to downscale stipends if they weren't online very much
+    - alternatively, maybe they just have to do a certain amount of tasks for their oath to actually get their stipend
 - rename items
     - rename cocoa beans to something else
     - rename mending to frail mending or something

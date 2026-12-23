@@ -6,21 +6,21 @@ scoreboard objectives add input.jump dummy
 scoreboard objectives add input.sneak dummy
 scoreboard objectives add input.sprint dummy
 
-scoreboard objectives add input.forward.buffer dummy
-scoreboard objectives add input.backward.buffer dummy
-scoreboard objectives add input.left.buffer dummy
-scoreboard objectives add input.right.buffer dummy
-scoreboard objectives add input.jump.buffer dummy
-scoreboard objectives add input.sneak.buffer dummy
-scoreboard objectives add input.sprint.buffer dummy
+scoreboard objectives add input.forward.down dummy
+scoreboard objectives add input.backward.down dummy
+scoreboard objectives add input.left.down dummy
+scoreboard objectives add input.right.down dummy
+scoreboard objectives add input.jump.down dummy
+scoreboard objectives add input.sneak.down dummy
+scoreboard objectives add input.sprint.down dummy
 
-scoreboard objectives add input.forward.residual dummy
-scoreboard objectives add input.backward.residual dummy
-scoreboard objectives add input.left.residual dummy
-scoreboard objectives add input.right.residual dummy
-scoreboard objectives add input.jump.residual dummy
-scoreboard objectives add input.sneak.residual dummy
-scoreboard objectives add input.sprint.residual dummy
+scoreboard objectives add input.forward.up dummy
+scoreboard objectives add input.backward.up dummy
+scoreboard objectives add input.left.up dummy
+scoreboard objectives add input.right.up dummy
+scoreboard objectives add input.jump.up dummy
+scoreboard objectives add input.sneak.up dummy
+scoreboard objectives add input.sprint.up dummy
 
 scoreboard objectives remove input.display
 scoreboard objectives add input.display dummy
