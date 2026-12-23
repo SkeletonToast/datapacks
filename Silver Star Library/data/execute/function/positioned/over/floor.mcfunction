@@ -1,3 +1,3 @@
-$execute align y unless block ~ ~-0.5 ~ #ss_lib:nonsolidblocks run $(run)
-execute align y unless block ~ ~-0.5 ~ #ss_lib:nonsolidblocks run scoreboard players set $execute.positioned_range value 0
-$execute unless score $execute.positioned_range value > $execute.positioned_range value align y positioned ~ ~-0.5 ~ if block ~ ~ ~ #ss_lib:nonsolidblocks run function execute:positioned/over/floor {run:"$(run)"}
+$execute align y unless block ~ ~-0.5 ~ #ss_lib:non_solid_blocks run $(run)
+execute align y unless block ~ ~-0.5 ~ #ss_lib:non_solid_blocks run scoreboard players set $execute.positioned_range value 0
+$execute unless score $execute.positioned_range value > $execute.positioned_range value align y positioned ~ ~-0.5 ~ if block ~ ~ ~ #ss_lib:non_solid_blocks run function execute:positioned/over/floor {run:"$(run)"}

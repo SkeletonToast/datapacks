@@ -1,0 +1,13 @@
+{
+    "type": "div",
+    "left": {
+        "type": "storage",
+        "storage": "math:chance",
+        "path": "numerator"
+    },
+    "right": {
+        "type": "storage",
+        "storage": "math:chance",
+        "path": "denominator"
+    }
+}

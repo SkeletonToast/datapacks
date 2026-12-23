@@ -1,1 +1,1 @@
-$function parse:macros/complex {score:"$(target) $(score)",function:"$(function)",prepend:"$(prepend)",append:"$(append)",prepend_position:"$(prepend_position)",append_position:"$(append_position)",macros:"$(macros)"}
+$return run function parse:macros/complex {score:"$(target) $(score)",function:"$(function)",prepend:"$(prepend)",append:"$(append)",prepend_position:"$(prepend_position)",append_position:"$(append_position)",macros:"$(macros)"}

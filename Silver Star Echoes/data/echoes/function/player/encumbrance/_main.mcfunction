@@ -48,7 +48,7 @@ scoreboard players remove @a[tag=!InCombat,scores={sse.difficulty=..3}] encumbra
 execute as @a[tag=Strength_feat_3] run scoreboard players operation @s encumbrance /= #const.2 value
 
 # other calculations
-execute as @a run function math:percentage_score {base_score:"@s encumbrance",percentage_score:"@s sse.difficulty.encumbrance_multiplier"}
+execute as @a run function math:percentage_score {base:"@s encumbrance",percentage:"@s sse.difficulty.encumbrance_multiplier"}
     # applies the encumbrance multiplier. this is intentionally after the adjustments
 
 execute as @a run scoreboard players operation @s encumbrance_jump = @s encumbrance

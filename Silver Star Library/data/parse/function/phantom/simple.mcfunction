@@ -1,1 +1,1 @@
-$function parse:simple {score:"$(target) $(score)",function:"$(function)"}
+$return run function parse:simple {score:"$(target) $(score)",function:"$(function)"}

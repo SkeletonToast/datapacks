@@ -1,1 +1,1 @@
-$function $(function) {value:"$(value)",$(macros)}
+$return run function $(function) {value:"$(value)",$(macros)}

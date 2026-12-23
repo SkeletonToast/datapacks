@@ -1,1 +1,1 @@
-$function parse:decimal {score:"$(score)",scale:1,function:"$(function)"}
+$return run function parse:decimal {score:"$(score)",scale:1,function:"$(function)"}

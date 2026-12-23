@@ -29,7 +29,7 @@ $scoreboard players set @s parse_score_prepend_position $(prepend_position)
     scoreboard players operation @s[scores={parse_score_append_position=..-1}] generic_e = @s parse_score_append_position
     scoreboard players operation @s[scores={parse_score_append_position=..-1}] generic_e *= #const.-1 value
     scoreboard players set @s[scores={parse_score_append_position=..-1}] generic_p 10
-    execute as @s[scores={parse_score_append_position=..-1}] run function math:power/score {base_score:"@s generic_p",exponent_score:"@s generic_e"}
+    execute as @s[scores={parse_score_append_position=..-1}] run function math:power/score {base:"@s generic_p",exponent:"@s generic_e"}
     scoreboard players operation @s[scores={parse_score_append_position=..-1}] parse_score_input *= @s generic_p
     scoreboard players set @s[scores={parse_score_append_position=..-1}] parse_score_append_position 0
 
@@ -41,7 +41,7 @@ $scoreboard players set @s parse_score_prepend_position $(prepend_position)
     execute if score @s parse_score_digits < @s parse_score_prepend_position run scoreboard players set @s generic_p 10
     execute if score @s parse_score_digits < @s parse_score_prepend_position run scoreboard players operation @s generic_e = @s parse_score_prepend_position
     execute if score @s parse_score_digits < @s parse_score_prepend_position run scoreboard players operation @s generic_e -= @s parse_score_digits
-    execute if score @s parse_score_digits < @s parse_score_prepend_position run function math:power/score {base_score:"@s generic_p",exponent_score:"@s generic_e"}
+    execute if score @s parse_score_digits < @s parse_score_prepend_position run function math:power/score {base:"@s generic_p",exponent:"@s generic_e"}
     execute if score @s parse_score_digits < @s parse_score_prepend_position run scoreboard players operation @s parse_score_input *= @s generic_p
     execute if score @s parse_score_digits < @s parse_score_prepend_position run scoreboard players operation @s parse_score_digits = @s parse_score_prepend_position
 

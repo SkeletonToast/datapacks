@@ -16,7 +16,7 @@ execute if score @s generic_min <= #const.20 value unless score @s generic_max <
 
 scoreboard players operation @s generic_c = @s generic_min
     scoreboard players add @s generic_c 10
-    function math:percentage {base_score:generic_min,percentage:60}
+    function math:percentage {base:generic_min,percentage:60}
 scoreboard players add @s generic_min 72
 execute if score @s generic_min < @s generic_c run scoreboard players operation @s generic_min = @s generic_c
 execute if score @s generic_min < @s generic_max run return fail

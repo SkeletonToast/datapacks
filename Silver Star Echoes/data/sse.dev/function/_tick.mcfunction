@@ -31,8 +31,11 @@ function gamerule:custom/tick_bool {source:sse,gamerule:ambient_particles}
 function gamerule:custom/tick_bool {source:sse,gamerule:hungry_damage_reduction}
 function gamerule:custom/tick_bool {source:sse,gamerule:elytra_boosting}
 function gamerule:custom/tick_bool {source:sse,gamerule:scale_attributes}
+function gamerule:custom/tick_bool {source:sse,gamerule:surge_sprinting}
 function gamerule:custom/tick_bool {source:sse,gamerule:sparrow_elytra_scaling}
 function gamerule:custom/tick_bool {source:sse,gamerule:epr_scaling}
+    execute as @a[scores={sse.gamerule.monarch_mode=-1..1}] unless score @s sse.gamerule.monarch_mode matches 0 if score $sse.gamerule.monarch_mode true matches 0 run tellraw @s [{"text":"Monarch Mode","color":"red"},{"text":" has been enabled. Be aware that this does mode not reflect the intended game experience.","color":"gray"},"\n",{"text":"Savor the full breadth of the Echo's power.","color":"gray"}]
+function gamerule:custom/tick_bool {source:sse,gamerule:monarch_mode}
 # function gamerule:custom/tick_bool {source:sse,gamerule:aegis_self_visibility}
 # function gamerule:custom/tick_bool {source:sse,gamerule:aegis_visibility}
 # function gamerule:custom/tick_bool {source:sse,gamerule:attack_buff_visibility}
@@ -41,9 +44,9 @@ execute as @a unless entity @s[scores={sse.settings.tact_camera_distance=0..}] r
 scoreboard players set @a[scores={sse.settings.tact_camera_distance=2..}] sse.settings.tact_camera_distance 0
 scoreboard players set @a[scores={sse.settings.tact_camera_distance=..-1}] sse.settings.tact_camera_distance 0
 
-execute as @a unless entity @s[scores={sse.gamerule.smooth_sprinting=0..}] run scoreboard players set @s sse.gamerule.smooth_sprinting 1
-scoreboard players set @a[scores={sse.gamerule.smooth_sprinting=2..}] sse.gamerule.smooth_sprinting 0
-scoreboard players set @a[scores={sse.gamerule.smooth_sprinting=..-1}] sse.gamerule.smooth_sprinting 0
+# execute as @a unless entity @s[scores={sse.gamerule.smooth_sprinting=0..}] run scoreboard players set @s sse.gamerule.smooth_sprinting 1
+# scoreboard players set @a[scores={sse.gamerule.smooth_sprinting=2..}] sse.gamerule.smooth_sprinting 0
+# scoreboard players set @a[scores={sse.gamerule.smooth_sprinting=..-1}] sse.gamerule.smooth_sprinting 0
 
 execute as @a unless entity @s[scores={sse.settings.aegis_self_visibility=0..}] run scoreboard players set @s sse.settings.aegis_self_visibility 1
 scoreboard players set @a[scores={sse.settings.aegis_self_visibility=2..}] sse.settings.aegis_self_visibility 0

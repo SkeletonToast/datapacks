@@ -10,10 +10,6 @@
         "minecraft:zombie_nautilus",
         "minecraft:cat",
         "minecraft:parrot",
-        "minecraft:wolf",
-        "minecraft:axolotl",
-        "minecraft:camel",
-        "minecraft:happy_ghast",
-        "minecraft:strider"
+        "minecraft:wolf"
     ]
 }

@@ -1,0 +1,11 @@
+{
+    "values": [
+        "#ss_lib:allies",
+        "#ss_lib:catchable",
+        "#ss_lib:rideable",
+        "#ss_lib:tameable",
+        "minecraft:copper_golem",
+        "minecraft:allay",
+        "minecraft:dolphin"
+    ]
+}

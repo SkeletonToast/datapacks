@@ -17,4 +17,4 @@ execute if entity @s[scores={generic_c=..0}] run return fail
 
 scoreboard players add @s generic_b 1
 scoreboard players operation @s generic_d = @s generic_c
-$function math:sqrt/find_closest_square {input_score:"$(input_score)"}
+$function math:sqrt/find_closest_square {input:"$(input_score)"}

@@ -9,6 +9,9 @@
         "minecraft:panda",
         "minecraft:polar_bear",
         "minecraft:pufferfish",
-        "minecraft:wolf"
+        "minecraft:wolf",
+        "minecraft:zombified_piglin",
+        "minecraft:zombie_nautilus",
+        "minecraft:nautilus"
     ]
 }

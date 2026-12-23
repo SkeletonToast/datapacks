@@ -7,6 +7,7 @@ execute if score @s Food matches ..6 run return fail
 execute if score @s InWater matches 1.. run return fail
 scoreboard players set @s[gamemode=creative,nbt={abilities:{flying:1b}}] sparrow.dash.charges 0
 execute as @s[gamemode=creative,nbt={abilities:{flying:1b}}] run return fail
+execute at @s if block ~ ~ ~ #minecraft:climbable run return fail
 
 # dash charges
 scoreboard players add @s sparrow.dash.charges 1

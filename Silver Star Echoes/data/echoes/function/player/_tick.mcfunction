@@ -35,6 +35,7 @@ execute as @a run function echoes:player/renown
 
 scoreboard players set @a[tag=InCombat,scores={SprintTime=0,StrafeTime=0}] sse.gamerule.smooth_sprinting 0
 scoreboard players set @a[tag=!InCombat,scores={SprintTime=0,StrafeTime=0}] sse.gamerule.smooth_sprinting 1
+# execute if score $sse.gamerule.monarch_mode true matches 1 run scoreboard players set @a sse.gamerule.smooth_sprinting 0
 execute as @a run function echoes:stats/feats
 
 function echoes:player/talisman

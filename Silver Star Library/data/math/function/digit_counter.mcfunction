@@ -13,11 +13,11 @@ scoreboard players operation $math generic_i /= #const.10 value
 
 execute if score $math generic_i matches ..9 run scoreboard players operation $math generic_o *= #const.-1 value
     # inverts the output value, which is then used as a flag that we should terminate the function (since we want to reset the internal input value just to clean up a little bit)
-    # the internal output score is reset in ss_lib:internal/reset_phantom_scores
 execute if score $math generic_o matches 1.. run scoreboard players reset $math generic_i
 execute if score $math generic_o matches 1.. run return run scoreboard players get $math generic_o
 $return run function math:digit_counter {score:"$(score)"}
     # if it doesn't terminate and return early, recur
+
 
 # original version, required an executing entity
     # $execute unless entity @s[scores={digit_counter=1..}] run scoreboard players operation @s generic_a = @s $(score)

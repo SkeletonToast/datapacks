@@ -1,1 +1,1 @@
-$function parse:macros/simple {score:"$(target) $(score)",scale:$(scale),function:"$(function)",macros:"$(macros)"}
+$return run function parse:macros/simple {score:"$(target) $(score)",scale:$(scale),function:"$(function)",macros:"$(macros)"}

@@ -1,17 +1,19 @@
-scoreboard players add @s raycast_lifetime 1
+function raycast:internal/recur
 
-$$(particle)
+# blocks
+$execute unless block ~ ~ ~ #ss_lib:non_solid_blocks run return run function raycast:internal/return {run:"$(run_block)",type:1}
 
-function raycast:entity_self_check with entity @s
-$execute as @s[scores={raycast_lifetime=1..}] if entity @e[type=!#ss_lib:not_alive,dx=0,dy=0,dz=0] run $(run_on_entity_success)
-execute as @s[scores={raycast_lifetime=1..}] if entity @e[type=!#ss_lib:not_alive,dx=0,dy=0,dz=0] run scoreboard players set @s raycast_lifetime 0
-execute as @s[scores={raycast_lifetime=1..}] if entity @e[type=!#ss_lib:not_alive,dx=0,dy=0,dz=0] run return fail
+# particle
+$execute unless score $raycast.lifetime value matches $(max_lifetime).. run $(particle)
 
-$execute unless block ~ ~ ~ #ss_lib:nonsolidblocks run $(run_on_block_success)
-execute unless block ~ ~ ~ #ss_lib:nonsolidblocks run scoreboard players set @s raycast_lifetime 0
-execute unless block ~ ~ ~ #ss_lib:nonsolidblocks run return fail
+# entities
+execute if score $raycast.lifetime value matches 1 if entity @s run function raycast:internal/entity_self_check with entity @s
+$execute if score $raycast.lifetime value matches 1.. if entity @e[type=!#ss_lib:not_alive,dx=0,dy=0,dz=0] run return run function raycast:internal/return {run:"$(run_entity)",type:2}
 
-$execute unless entity @s[scores={raycast_lifetime=$(max_lifetime)..}] positioned ^ ^ ^$(increment_distance) run function raycast:either \
-    {"particle":"$(particle)","increment_distance":"$(increment_distance)","max_lifetime":"$(max_lifetime)", \
-    "run_on_block_success":"$(run_on_block_success)","run_on_entity_success":"$(run_on_entity_success)"}
-$execute as @s[scores={raycast_lifetime=$(max_lifetime)..}] run scoreboard players set @s raycast_lifetime 0
+# recursion / termination
+$execute unless score $raycast.lifetime value matches $(max_lifetime).. positioned ^ ^ ^$(increment_distance) run return run function raycast:either \
+    {particle:"$(particle)",increment_distance:"$(increment_distance)",max_lifetime:"$(max_lifetime)", \
+    run_block:"$(run_block)",run_entity:"$(run_entity)"}
+
+    # failure
+    return run function raycast:internal/return {run:"function null",type:0}

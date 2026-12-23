@@ -203,8 +203,6 @@ scoreboard objectives add pause_actionbars dummy
         # This function checks if there are any current actionbars, and also assigns a duration score for whatever actionbar you display.
         # Right now, there's not really a way to queue actionbars, though this is in the works. It's recommended that you just queue actionbars on your end.
 
-scoreboard objectives add raycast_lifetime dummy
-
 function ss_lib:whitelist {"player":"fcae9d64-e670-4e69-ab8f-bef0e9d7da12"}
 
 # scoreboard objectives add run_recursions dummy

@@ -143,6 +143,10 @@ Priority
 - exhaustion
 
 Changes
+- maybe think of fun new features for monarch mode
+- let certain raiders use guns instead of crossbows lol
+    - maybe captains?
+- relatedly maybe have a random chance for raiders to attack you at sea
 - look for opportunities to move things to post functions
     - as a general rule: things should be in post function if they do not affect other parts of the datapack. if any sort of attribute or anything is applied, and it doesn't feed into something else, put the whole calculation into post function
     - think of proficiency
@@ -275,7 +279,7 @@ funsies
     - and change all current instances of return fail to return a success if applicable, just for good practice
 - change parameter names to be simpler, for example, change output_score to just output where applicable
     - i am assuming that anybody using this developer library can figure out what to do.
-- relatedly, maybe add little blurbs in functions that notes what the input macros do, so even if people aren't sure/don't have access to the documentation, they can figure out what they need to pass and what they need to be aware of
+- relatedly, maybe add little blurbs in functions that notes what the input parameters do, so even if people aren't sure/don't have access to the documentation, they can figure out what they need to pass and what they need to be aware of
 - actionbar queueing
 
 - NEW PARSE FUNCTION!!!
@@ -313,31 +317,7 @@ funsies
     - i mean a function that instantly heals a certain amount, but it'd allow increments less than instant_health
 - add actionbar system to github feature breakdown
 - add dev functions to pulse remove components and then restore them, like glider or interactable, so people can like force-stop them. for interactable, if you can, only restore it when the interact key is no longer being input
-- change parse to be able to return values thru parsing
+- maybe add something to the actionbar system where you can specify score display formats? or like you can specify that scores should all be a specific amount of digits
 
 NOTE ABOUT THE CIRCLE PROBLEM!!!! it appears to be specifically related to running the function through other functions! invoking a circle by calling a function works fine, but NOT when calling it through a parse function, even if the final circle does not even use the parsed score. calling it through multiple functions also works fine, so either it's something with the parse function specifically, or maybe just something else about passing macros. no idea. LOOK INTO THIS!!!
     - Another note: It seems to be something with the nodes. Running multiple instances of circle draw doesn't give any error unless the node counts are DIFFERENT. maybe the nodes are just not getting cleared between instances?
-
-# library update
-- digit counter now takes `input` and `output` macros instead of `input_score` and `output_score`
-- digit counter `input` is now selector and score, instead of just score
-    - digit counter `input` macro has been renamed to `score` for consistency across functions
-- absolute value now takes `score` input as selector and score, not just scoreboard objective
-- math power functions will now set the score to 0 if the exponent is negative, and 1 if the exponent is equal to 0
-- fixed chance:score so that it actually asks for the correct input macros
-- run functions no longer require executor
-- constants (-)1000, (-)10000, (-)100000, and (-)1000000 are now defined by default
-- digit_counter score no longer initializes
-- ALL PHANTOM PARSE FUNCTIONS ARE OFFICIALLY DEPRECATED
-    - all parse functions have been unified into a single library, which takes a selector/target AND score for the `$(score)` input, instead of target and score separately
-
-- changed a bunch of functions so that their input score is now a selector AND score, not just a scoreboard objective
-    - digit counter
-    - absolute value
-    - math:even
-    - percentage functions
-    - rounding
-    - division
-    - powers
-    - basically every math function
-    - ALL parse functions

@@ -1,2 +1,2 @@
-# $function parse:macros/complex {score:"$(target) $(score)",function:"$(function)",prepend:"$(prepend)",append:"$(append)",prepend_position:"$(prepend_position)",append_position:"$(append_position)",macros:""}
-$function parse:complex {score:"$(target) $(score)",function:"$(function)",prepend:"$(prepend)",append:"$(append)",prepend_position:"$(prepend_position)",append_position:"$(append_position)"}
+# $return run function parse:macros/complex {score:"$(target) $(score)",function:"$(function)",prepend:"$(prepend)",append:"$(append)",prepend_position:"$(prepend_position)",append_position:"$(append_position)",macros:""}
+$return run function parse:complex {score:"$(target) $(score)",function:"$(function)",prepend:"$(prepend)",append:"$(append)",prepend_position:"$(prepend_position)",append_position:"$(append_position)"}

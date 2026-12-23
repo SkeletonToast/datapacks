@@ -1,9 +1,14 @@
-scoreboard players add @s raycast_lifetime 1
+function raycast:internal/recur
 
-$$(particle)
+# blocks
+$execute unless block ~ ~ ~ #ss_lib:non_solid_blocks run return run function raycast:internal/return {run:"$(run)",type:1}
 
-$execute unless block ~ ~ ~ #ss_lib:nonsolidblocks run $(run_on_success)
-$execute unless block ~ ~ ~ #ss_lib:nonsolidblocks run scoreboard players set @s raycast_lifetime $(max_lifetime)
+# particle
+$execute unless score $raycast.lifetime value matches $(max_lifetime).. run $(particle)
 
-$execute unless entity @s[scores={raycast_lifetime=$(max_lifetime)..}] positioned ^ ^ ^$(increment_distance) run function raycast:block {"particle":"$(particle)","increment_distance":"$(increment_distance)","max_lifetime":"$(max_lifetime)","run_on_success":"$(run_on_success)"}
-$execute as @s[scores={raycast_lifetime=$(max_lifetime)..}] run scoreboard players set @s raycast_lifetime 0
+# recursion / termination
+$execute unless score $raycast.lifetime value matches $(max_lifetime).. positioned ^ ^ ^$(increment_distance) run return run function \
+    raycast:block {particle:"$(particle)",increment_distance:"$(increment_distance)",max_lifetime:"$(max_lifetime)",run:"$(run)"}
+
+# failure
+return run function raycast:internal/return {run:"function null",type:0}

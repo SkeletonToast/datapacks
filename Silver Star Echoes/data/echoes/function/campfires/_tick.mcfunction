@@ -10,17 +10,17 @@ execute as @a run function echoes:campfires/lanterns/_main
 # scoreboard players set @a[scores={used_flint_and_steel=1..}] placed_campfire 1
 scoreboard players set @a[scores={placed_soul_campfire=1..}] placed_campfire 1
 execute as @a[scores={placed_campfire=1}] at @s anchored eyes positioned ^ ^ ^0.25 run function \
-    raycast:block_specific {"block":"#minecraft:campfires","particle":"execute if entity @s","increment_distance":"0.25","max_lifetime":"30","run_on_success":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
+    raycast:specific/block {block:"#minecraft:campfires",particle:"execute if entity @s",increment_distance:"0.25",max_lifetime:"30","run":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
     # campfires/place now sets your placed_campfire score to 0, so if you still have a score of 1 after the initial raycast, it means it didn't hit the campfire
         # all the functions below only trigger if the previous functions all failed
 execute as @a[scores={placed_campfire=1}] at @s anchored eyes positioned ^ ^1 ^0.25 run function \
-    raycast:block_specific {"block":"#minecraft:campfires","particle":"execute if entity @s","increment_distance":"0.25","max_lifetime":"30","run_on_success":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
+    raycast:specific/block {block:"#minecraft:campfires",particle:"execute if entity @s",increment_distance:"0.25",max_lifetime:"30","run":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
 execute as @a[scores={placed_campfire=1}] at @s anchored eyes positioned ^1 ^ ^0.25 run function \
-    raycast:block_specific {"block":"#minecraft:campfires","particle":"execute if entity @s","increment_distance":"0.25","max_lifetime":"30","run_on_success":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
+    raycast:specific/block {block:"#minecraft:campfires",particle:"execute if entity @s",increment_distance:"0.25",max_lifetime:"30","run":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
 execute as @a[scores={placed_campfire=1}] at @s anchored eyes positioned ^ ^-1 ^0.25 run function \
-    raycast:block_specific {"block":"#minecraft:campfires","particle":"execute if entity @s","increment_distance":"0.25","max_lifetime":"30","run_on_success":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
+    raycast:specific/block {block:"#minecraft:campfires",particle:"execute if entity @s",increment_distance:"0.25",max_lifetime:"30","run":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
 execute as @a[scores={placed_campfire=1}] at @s anchored eyes positioned ^-1 ^ ^0.25 run function \
-    raycast:block_specific {"block":"#minecraft:campfires","particle":"execute if entity @s","increment_distance":"0.25","max_lifetime":"30","run_on_success":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
+    raycast:specific/block {block:"#minecraft:campfires",particle:"execute if entity @s",increment_distance:"0.25",max_lifetime:"30","run":"execute align xyz positioned ~0.5 ~0.15 ~0.5 run function echoes:campfires/place",solid_block_collision:false}
 
 # ember sprites
 execute at @e[type=marker,tag=EmberSprite] run particle trial_spawner_detection ~ ~ ~ 0.1 0.1 0.1 0 1 normal @a

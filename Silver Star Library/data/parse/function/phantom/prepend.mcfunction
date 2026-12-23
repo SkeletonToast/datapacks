@@ -1,1 +1,1 @@
-$function parse:prepend {score:"$(target) $(score)",function:"$(function)",prepend:"$(prepend)"prepend_position:"$(prepend_position)"}
+$return run function parse:prepend {score:"$(target) $(score)",function:"$(function)",prepend:"$(prepend)"prepend_position:"$(prepend_position)"}

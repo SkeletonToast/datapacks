@@ -8,9 +8,11 @@ function gamerule:custom/load {source:sse,gamerule:ambient_particles,default:tru
 function gamerule:custom/load {source:sse,gamerule:hungry_damage_reduction,default:true}
 function gamerule:custom/load {source:sse,gamerule:elytra_boosting,default:true}
 function gamerule:custom/load {source:sse,gamerule:scale_attributes,default:true}
+function gamerule:custom/load {source:sse,gamerule:surge_sprinting,default:false}
 function gamerule:custom/load {source:sse,gamerule:sparrow_elytra_scaling,default:true}
 function gamerule:custom/load {source:sse,gamerule:epr_scaling,default:true}
-scoreboard objectives add sse.gamerule.smooth_sprinting trigger
+function gamerule:custom/load {source:sse,gamerule:monarch_mode,default:false}
+scoreboard objectives add sse.gamerule.smooth_sprinting dummy
 scoreboard objectives add settings trigger
 scoreboard objectives add sse.settings.aegis_self_visibility trigger
 scoreboard objectives add sse.settings.aegis_visibility trigger

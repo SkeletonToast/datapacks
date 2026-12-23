@@ -1,0 +1,2 @@
+$execute if score @s input.$(input) matches 1.. run function input:display/title {type:$(type),input:$(input),title:"$(title)",color:green}
+$execute if score @s input.$(input) matches ..-1 run function input:display/title {type:$(type),input:$(input),title:"$(title)",color:gray}

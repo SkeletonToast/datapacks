@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "ss_lib:true"
+    "#ss_lib:true"
   ]
 }

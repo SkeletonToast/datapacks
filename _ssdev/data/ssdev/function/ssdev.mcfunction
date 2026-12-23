@@ -12,6 +12,10 @@ scoreboard objectives add sse.gamerule.ambient_particles trigger
 scoreboard objectives add sse.gamerule.hungry_damage_reduction trigger
 scoreboard objectives add sse.gamerule.elytra_boosting trigger
 scoreboard objectives add sse.gamerule.scale_attributes trigger
+scoreboard objectives add sse.gamerule.surge_sprinting trigger
+scoreboard objectives add sse.gamerule.sparrow_elytra_scaling trigger
+scoreboard objectives add sse.gamerule.epr_scaling trigger
+scoreboard objectives add sse.gamerule.monarch_mode trigger
 
 scoreboard objectives add elixir.lightweight.amplifier dummy
 scoreboard objectives add elixir.fortification.amplifier dummy

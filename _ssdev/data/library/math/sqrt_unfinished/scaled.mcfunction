@@ -21,7 +21,7 @@ scoreboard players remove @s generic_d 1
 scoreboard players operation @s generic_d /= #const.2 value
 
 scoreboard players set @s generic_b 10
-function math:power/score {"base_score":"generic_b","exponent_score":"generic_d"}
+function math:power/score {base:"generic_b",exponent:"generic_d"}
     # generic_b is returned with the best starting value
 scoreboard players set @s generic_d 2147483647
 scoreboard players set @s generic_c 0
@@ -49,7 +49,7 @@ scoreboard players operation @s generic_a *= #const.100 value
 
 scoreboard players operation @s generic_d = @s generic_b
 scoreboard players set @s generic_c 10
-$function math:power/integer {"base_score":"@s generic_c","exponent":"$(decimal_places)"}
+$function math:power/integer {base:"@s generic_c","exponent":"$(decimal_places)"}
     # changed this so that scale is just 100 if unscaled
 scoreboard players operation @s generic_b = @s generic_d
     scoreboard players operation @s generic_a *= @s generic_c

@@ -1,1 +1,1 @@
-$execute if predicate {"type":"minecraft:random_chance","chance":$(value)} run $(run)
+$function math:chance/run/percentage {run:"return 1",value:"$(value)"}

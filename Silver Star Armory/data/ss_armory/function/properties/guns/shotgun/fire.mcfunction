@@ -2,9 +2,9 @@
 
 tag @s add ShotgunFired
 attribute @s fall_damage_multiplier modifier add fall_damage_immunity -1 add_multiplied_total
-execute if entity @s[scores={SneakTime=0..20,OnGround=1}] positioned ^ ^ ^0.25 positioned ~ ~-0.2 ~ run function ss_armory:properties/guns/shotgun/raycast {"max_lifetime":"20","run_on_success":"function ss_armory:properties/guns/shotgun/damage"}
-execute if entity @s[scores={SneakTime=21..,OnGround=1}] positioned ^ ^ ^0.25 positioned ~ ~-0.2 ~ run function ss_armory:properties/guns/shotgun/raycast {"max_lifetime":"40","run_on_success":"function ss_armory:properties/guns/shotgun/damage_sneaking"}
-execute if entity @s[scores={OnGround=0}] positioned ^ ^ ^0.25 positioned ~ ~-0.2 ~ run function ss_armory:properties/guns/shotgun/raycast {"max_lifetime":"30","run_on_success":"function ss_armory:properties/guns/shotgun/damage_airborne"}
+execute if entity @s[scores={SneakTime=0..20,OnGround=1}] positioned ^ ^ ^0.25 positioned ~ ~-0.2 ~ run function ss_armory:properties/guns/shotgun/raycast {max_lifetime:"20","run":"function ss_armory:properties/guns/shotgun/damage"}
+execute if entity @s[scores={SneakTime=21..,OnGround=1}] positioned ^ ^ ^0.25 positioned ~ ~-0.2 ~ run function ss_armory:properties/guns/shotgun/raycast {max_lifetime:"40","run":"function ss_armory:properties/guns/shotgun/damage_sneaking"}
+execute if entity @s[scores={OnGround=0}] positioned ^ ^ ^0.25 positioned ~ ~-0.2 ~ run function ss_armory:properties/guns/shotgun/raycast {max_lifetime:"30","run":"function ss_armory:properties/guns/shotgun/damage_airborne"}
 
 execute positioned ^ ^ ^0.5 run particle smoke ~ ~-0.2 ~ 0.1 0.1 0.1 0.01 1
 execute positioned ^ ^ ^0.5 run particle small_flame ~ ~-0.2 ~ 0.1 0.1 0.1 0.01 1

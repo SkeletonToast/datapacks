@@ -72,6 +72,15 @@ Various cosmetic immersion things
     - Literally no idea what that would actually do
 - add in some sort of contingency for if items are accidentally thrown into the void
 
+Block tag changes
+- add more climbables
+    - bamboo?
+    - copper grates?
+    - chains probably
+    - certain hanging roots/plants
+- add more wall_post_override blocks
+    - flowerpots
+
 Settlement establishment?
 - idk what this would do?
 - maybe just designate an area as protected

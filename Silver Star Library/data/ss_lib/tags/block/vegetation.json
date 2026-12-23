@@ -1,5 +1,9 @@
 {
     "values": [
+        "#ss_lib:underwater_vegetation",
+        "#ss_lib:nether_vegetation",
+        "minecraft:chorus_flower",
+        "minecraft:chorus_plant",
         "#minecraft:saplings",
         "#minecraft:flowers",
         "#minecraft:crops",
@@ -20,10 +24,8 @@
         "minecraft:big_dripleaf_stem",
         "minecraft:chorus_plant",
         "minecraft:chorus_flower",
-        "#ss_lib:underwater_vegetation",
         "#minecraft:cave_vines",
         "minecraft:big_dripleaf_stem",
-        "#ss_lib:nether_vegetation",
         "minecraft:moss_carpet",
         "minecraft:short_grass",
         "minecraft:fern",
@@ -33,11 +35,11 @@
         "minecraft:large_fern",
         "minecraft:torchflower",
         "minecraft:pitcher_plant",
-        "minecraft:chorus_flower",
-        "minecraft:chorus_plant",
         "minecraft:glow_lichen",
         "minecraft:hanging_roots",
         "minecraft:leaf_litter",
-        "minecraft:firefly_bush"
+        "minecraft:firefly_bush",
+        "minecraft:red_shrub",
+        "minecraft:shelf_mushroom"
     ]
 }

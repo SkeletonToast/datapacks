@@ -1,5 +1,5 @@
 execute if block ~ ~ ~ #ss_armory:bullet_passthrough run fill ~ ~ ~ ~ ~ ~ air destroy
-execute if block ~ ~ ~ #ss_armory:bullet_breakable run scoreboard players add @s raycast_lifetime 8
+execute if block ~ ~ ~ #ss_armory:bullet_breakable run scoreboard players add $raycast.lifetime value 8
 execute if block ~ ~ ~ #ss_armory:bullet_breakable if predicate {"type":"random_chance",chance:0.9} run fill ~ ~ ~ ~ ~ ~ air destroy
 execute if block ~ ~ ~ #ss_armory:bullet_breakable_dense if predicate {"type":"random_chance",chance:0.2} run fill ~ ~ ~ ~ ~ ~ air destroy
 particle large_smoke ^ ^ ^-0.25 0.1 0.1 0.1 0 5

@@ -28,7 +28,7 @@ execute as @a[scores={Mind=101..}] run scoreboard players operation @s xp_cap = 
 execute as @a[scores={Mind=101..}] run scoreboard players remove @s xp_cap 100
 execute as @a[scores={Mind=101..}] run scoreboard players operation @s xp_cap *= #const.2 value
 execute as @a[scores={Mind=101..}] run scoreboard players add @s xp_cap 10
-execute as @a[scores={Mind=101..}] run function math:power/integer {base_score:xp_cap,exponent:3}
+execute as @a[scores={Mind=101..}] run function math:power/integer {base:xp_cap,exponent:3}
     # scoreboard players set @a[scores={xp_cap=20001..}] xp_cap 20000
     
 # copper armor

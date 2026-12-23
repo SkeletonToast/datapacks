@@ -1,0 +1,1 @@
+$function math:chance/run/scores {run:"return 1",score:"$(score)",max_score:"$(max_score)"}

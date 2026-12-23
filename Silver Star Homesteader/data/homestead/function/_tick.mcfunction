@@ -32,8 +32,8 @@ execute as @a run function homestead:statistics
     # clear freeze
     scoreboard players set @a[scores={OnGround=1}] homestead.double_jump -1
     scoreboard players set @a[scores={homestead.double_jump=-1,OnGround=0},predicate=!ss_lib:input/jump] homestead.double_jump 0
-    # execute as @a[scores={homestead.double_jump=0},predicate=ss_lib:input/jump,predicate=ss_lib:is/ascending] at @s anchored feet rotated ~90 ~ unless block ^0.5 ^ ^ #ss_lib:nonsolidblocks positioned ~ ~1.2 ~ if block ^0.5 ^ ^ #ss_lib:nonsolidblocks run scoreboard players set @a homestead.double_jump 1
-    execute as @a[scores={homestead.double_jump=0},predicate=ss_lib:input/jump] at @s anchored feet rotated ~90 ~ unless block ^0.5 ^ ^ #ss_lib:nonsolidblocks positioned ~ ~1.2 ~ if block ^0.5 ^ ^ #ss_lib:nonsolidblocks run scoreboard players set @a homestead.double_jump 1
+    # execute as @a[scores={homestead.double_jump=0},predicate=ss_lib:input/jump,predicate=ss_lib:is/ascending] at @s anchored feet rotated ~90 ~ unless block ^0.5 ^ ^ #ss_lib:non_solid_blocks positioned ~ ~1.2 ~ if block ^0.5 ^ ^ #ss_lib:non_solid_blocks run scoreboard players set @a homestead.double_jump 1
+    execute as @a[scores={homestead.double_jump=0},predicate=ss_lib:input/jump] at @s anchored feet rotated ~90 ~ unless block ^0.5 ^ ^ #ss_lib:non_solid_blocks positioned ~ ~1.2 ~ if block ^0.5 ^ ^ #ss_lib:non_solid_blocks run scoreboard players set @a homestead.double_jump 1
     # execute as @a[scores={homestead.double_jump=0},predicate=ss_lib:input/jump,predicate=ss_lib:is/ascending] run scoreboard players set @a homestead.double_jump 1
     execute as @a[scores={homestead.double_jump=1..}] unless items entity @s armor.chest elytra run function homestead:double_jump
     execute as @a[scores={homestead.double_jump=-1}] run attribute @s air_drag_modifier modifier remove double_jump.air_drag_modifier

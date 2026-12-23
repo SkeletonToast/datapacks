@@ -1,1 +1,1 @@
-$function parse:append {score:"$(target) $(score)",function:"$(function)",append:"$(append)"append_position:"$(append_position)"}
+$return run function parse:append {score:"$(target) $(score)",function:"$(function)",append:"$(append)"append_position:"$(append_position)"}

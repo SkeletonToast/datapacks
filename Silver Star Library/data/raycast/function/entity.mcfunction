@@ -1,12 +1,19 @@
-scoreboard players add @s raycast_lifetime 1
+function raycast:internal/recur
 
-execute unless block ~ ~ ~ #ss_lib:nonsolidblocks run return fail
+# solid block collision
+$execute if score $true true matches $(solid_block_collision) unless block ~ ~ ~ #ss_lib:non_solid_blocks run \
+    return run function raycast:internal/return {run:"function null",type:-1}
 
-$$(particle)
+# particle
+$execute unless score $raycast.lifetime value matches $(max_lifetime).. run $(particle)
 
-function raycast:entity_self_check with entity @s
-$execute as @s[scores={raycast_lifetime=1..}] if entity @e[type=!#ss_lib:not_alive,dx=0,dy=0,dz=0] run $(run_on_success)
-$execute as @s[scores={raycast_lifetime=1..}] if entity @e[type=!#ss_lib:not_alive,dx=0,dy=0,dz=0] run scoreboard players set @s raycast_lifetime $(max_lifetime)
+# entities
+execute if score $raycast.lifetime value matches 1 if entity @s run function raycast:internal/entity_self_check with entity @s
+$execute if score $raycast.lifetime value matches 1.. if entity @e[type=$(entity),dx=0,dy=0,dz=0] run return run function raycast:internal/return {run:"$(run)",type:1}
 
-$execute unless entity @s[scores={raycast_lifetime=$(max_lifetime)..}] positioned ^ ^ ^$(increment_distance) run function raycast:entity {"particle":"$(particle)","increment_distance":"$(increment_distance)","max_lifetime":"$(max_lifetime)","run_on_success":"$(run_on_success)","solid_block_collision":"$(solid_block_collision)"}
-$execute as @s[scores={raycast_lifetime=$(max_lifetime)..}] run scoreboard players set @s raycast_lifetime 0
+# recursion / termination
+$execute unless score $raycast.lifetime value matches $(max_lifetime).. positioned ^ ^ ^$(increment_distance) run return run function raycast:entity \
+    {particle:"$(particle)",increment_distance:"$(increment_distance)",max_lifetime:"$(max_lifetime)",run:"$(run)",solid_block_collision:"$(solid_block_collision)"}
+
+# failure
+return run function raycast:internal/return {run:"function null",type:0}

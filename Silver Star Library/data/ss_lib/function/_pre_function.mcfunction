@@ -61,7 +61,7 @@ execute as @a[scores={SneakTime=1..}] unless entity @s[predicate=ss_lib:is/sneak
 
 execute store result score $day_time value run time query minecraft:day
 
-# ssid tracking
+# ssid data tracking
 function ssid:api/track_data {namespace:ssid,path:data}
 
 # rest / respawn

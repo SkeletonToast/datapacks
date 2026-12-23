@@ -43,12 +43,13 @@ execute store result score @s generic_h run attribute @s scale get 100
 # movement_speed: +Dex / 1000
     scoreboard players operation @s smooth_sprint_multiplier = @s Food
         function math:divide/int {score:"@s smooth_sprint_multiplier",div:6}
+    execute if score $sse.gamerule.monarch_mode true matches 1 run scoreboard players operation @s smooth_sprint_multiplier *= #const.2 value
     scoreboard players set @s[scores={smooth_sprint_multiplier=..-1}] smooth_sprint_multiplier 0
     # scoreboard players set @s smooth_sprint_multiplier 1
 
     scoreboard players operation @s generic_attribute = @s dex_attributes
         scoreboard players set @s[scores={generic_attribute=101..}] generic_attribute 100
-            function math:percentage {base_score:"@s generic_attribute",percentage:60}
+            execute unless score $sse.gamerule.monarch_mode true matches 1 run function math:percentage {base:"@s generic_attribute",percentage:60}
             # lowk just here so that i can adjust it more easily on the fly. that's why it's not just division
         scoreboard players operation @s generic_attribute *= @s generic_h
         function math:divide/int {score:"@s generic_attribute",div:90}

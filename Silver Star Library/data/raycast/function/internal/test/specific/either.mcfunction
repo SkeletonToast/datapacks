@@ -1,0 +1,2 @@
+execute at @s anchored eyes run function raycast:specific/either \
+    {block:"minecraft:diamond_block",entity:"minecraft:zombie",particle:"particle end_rod",increment_distance:"0.5",max_lifetime:"100",run_block:"function raycast:internal/test/output",run_entity:"function raycast:internal/test/output",solid_block_collision:true}

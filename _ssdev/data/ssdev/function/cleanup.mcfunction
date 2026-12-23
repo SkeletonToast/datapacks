@@ -1,2 +1,3 @@
 scoreboard objectives remove digit_counter
 scoreboard objectives remove run_recursions
+scoreboard objectives remove raycast_lifetime

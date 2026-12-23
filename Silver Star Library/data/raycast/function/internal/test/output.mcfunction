@@ -1,0 +1,3 @@
+execute if score $raycast.return value matches 1.. run tellraw @s [{"text":"[Raycast Test] Success: Function returned ","color":"green"},{"score":{"name":"$raycast.return","objective":"value"}}]
+execute if score $raycast.return value matches ..0 run tellraw @s [{"text":"[Raycast Test] Failure: Function returned ","color":"red"},{"score":{"name":"$raycast.return","objective":"value"}}]
+execute unless score $raycast.return value matches 1.. unless score $raycast.return value matches ..0 run tellraw @s [{"text":"[Raycast Test] Function did not return","color":"white"}]

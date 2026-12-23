@@ -1,9 +1,12 @@
 {
     "values": [
         "minecraft:wind_charge",
+        "minecraft:ice_ball",
         "minecraft:snowball",
         "minecraft:egg",
+        "minecraft:ender_pearl",
         "minecraft:splash_potion",
+        "minecraft:trident",
         "minecraft:lingering_potion"
     ]
 }
