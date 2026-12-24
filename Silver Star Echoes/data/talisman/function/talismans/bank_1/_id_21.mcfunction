@@ -1,1 +1,1 @@
-# combat gauntlents
+# combat gauntlets

@@ -1,4 +1,5 @@
 execute if score $sse.gamerule.elytra_scaling true matches 0 run return fail
+execute if score $sparrow.elytra.installed value matches ..0 run function echoes:player/elytra_scaling/_main
 execute if score $sparrow.elytra.installed value matches ..0 run return fail
 
 execute if score $sse.gamerule.monarch_mode true matches 1 run scoreboard players add @s sparrow.dash.charges_maximum 1

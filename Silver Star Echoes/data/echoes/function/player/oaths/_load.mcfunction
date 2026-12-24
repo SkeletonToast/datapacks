@@ -114,8 +114,8 @@ function echoes:player/oaths/ally_assignment
     team modify proscript prefix [{text:"["},{text:"Proscript",color:"#ab4343"},{text:"] "}]
 
     # havoc allegiant
-        team add havoc_allegiant "Disruptors"
-        team modify havoc_allegiant prefix [{text:"["},{text:"Disruptor",color:"#6c229b"},{text:"] "}]
+        team add havoc "Disruptors"
+        team modify havoc prefix [{text:"["},{text:"Disruptor",color:"#6c229b"},{text:"] "}]
 
 # Other Allegiance
     # nightbrands

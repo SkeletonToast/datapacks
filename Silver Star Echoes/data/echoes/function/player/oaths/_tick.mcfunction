@@ -43,8 +43,10 @@ scoreboard players set @a[team=arborknight] sse.oath 5
 scoreboard players set @a[team=kestrel] sse.oath 5
 
     # overgrowth - better resolve and vitality
+    scoreboard players add @a[scores={sse.oath=5}] Fortitude 5
     scoreboard players add @a[scores={sse.oath=5}] Resolve 4
     scoreboard players add @a[scores={sse.oath=5}] Vitality 3
+    execute as @a[scores={sse.oath=5}] unless entity @s[team=lonwood] run scoreboard players operation @s Tenacity *= #const.2 value
 
 # arcanists
 scoreboard players set @a[team=arcanist] sse.oath 6
@@ -58,6 +60,7 @@ scoreboard players set @a[team=ardent] sse.oath 7
 
     # rasaya: extra aegis
     scoreboard players add @a[scores={sse.oath=7}] aegis_amplifier_max 1
+    scoreboard players add @a[team=ardent] aegis_amplifier_max 1
 
 # students
 scoreboard players set @a[team=student_artist] sse.oath 8
@@ -97,27 +100,45 @@ scoreboard players set @a[team=entertainer] sse.oath 10
 
 # orderkeepers
 scoreboard players set @a[team=orderkeeper] sse.oath 11
+    # get extra money in their stipend (already in stipend function)
 
 # cindersworn
 scoreboard players set @a[team=firekeeper] sse.oath 12
 scoreboard players set @a[team=kindled_knight] sse.oath 12
 
+    execute as @a[scores={sse.oath=12,Health=..4}] unless entity @s[team=elkwyn] run effect give @s fire_resistance 1 0 true
+    function ss_lib:fetch/fire {s:"@a[team=kindled_knight]"}
+    execute as @a run attribute @s burning_time modifier remove oath.kindled_knight.burning_time
+    execute as @a[team=kindled_knight,scores={Health=..4}] run attribute @s burning_time modifier add oath.kindled_knight.burning_time 1 add_multiplied_total
+    execute as @a[team=kindled_knight,scores={Fire=1..100}] run scoreboard players operation @s proficiency_soul += @s Fire
+    scoreboard players add @a[team=kindled_knight,scores={Fire=101..}] proficiency_soul 100
+
 # elkwyn
 scoreboard players set @a[team=elkwyn] sse.oath 12
 
+    scoreboard players add @a[team=elkwyn] gun_base_damage 2000
+
 # draese
-scoreboard players set @a[team=draesir_ferina] sse.oath 3
+scoreboard players set @a[team=draesir_ferina] sse.oath 2
 scoreboard players set @a[team=draesir_ordonna] sse.oath 13
 scoreboard players set @a[team=draesir_phaera] sse.oath 14
 
+    scoreboard players remove @a[team=draesir_ferina] ichor_damage 10
+    execute as @a[team=draesir_ordonna] run function talisman:talismans/bank_1/_id_10
+    scoreboard players add @a[team=draesir_phaera] sse.Physique 10
+    scoreboard players add @a[team=draesir_phaera] encumbrance_reduction 10
+
 # proscripts
 scoreboard players set @a[team=proscript] sse.oath 15
+    # some kind of effects based on being solo
+    # or something near death
 
 # havoc
-scoreboard players set @a[team=havoc_allegiant] sse.oath 16
+scoreboard players set @a[team=havoc] sse.oath 16
 
 # nightbrands
 scoreboard players set @a[team=nightbrand] sse.oath 17
+    # night based buffs sure
 
 # other
 scoreboard players set @a[team=silverseeker] sse.oath 18

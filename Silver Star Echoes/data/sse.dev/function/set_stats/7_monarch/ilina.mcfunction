@@ -1,3 +1,3 @@
-function sse.dev:set_stats/set_stats {"st":75,"dx":75,"rs":75,"vt":75,"md":75,"tc":75,"sl":75}
+function sse.dev:set_stats/set_stats {"st":80,"dx":80,"rs":80,"vt":80,"md":80,"tc":80,"sl":80}
 
 tellraw @s [{"text":"❖ Loaded stats of Archgoddess Ilina, the Balancer.","color":"gray"}]

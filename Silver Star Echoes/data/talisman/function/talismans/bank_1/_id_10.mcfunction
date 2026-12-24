@@ -1,4 +1,5 @@
 # catcher glass trinket
+# ADD SOME SORT OF PARTICLE EFFECT WHEN YOU ACTUALLY DEAL DAMAGE
 
 attribute @s attack_damage modifier remove talisman.1.10.attack_damage
 

@@ -1,5 +1,6 @@
 # clear @a[scores={RestOrRespawn=2}] *[custom_data~{ember_lantern:true}]
 # execute as @s[scores={RestOrRespawn=2}] run function echoes:campfires/lanterns/give
+execute if score $echoes.schedule.heartbeat value matches 0 at @e[type=marker,tag=EmberSprite] run function echoes:campfires/lanterns/cleanse
 
 scoreboard players remove @s[scores={lantern_cooldown=1..}] lantern_cooldown 1
 execute unless score @s lantern_cooldown matches 1.. run scoreboard players set @s lantern_cooldown 0

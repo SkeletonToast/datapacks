@@ -1,3 +1,3 @@
-function sse.dev:set_stats/set_stats {"st":13,"dx":20,"rs":42,"vt":50,"md":15,"tc":20,"sl":60}
+function sse.dev:set_stats/set_stats {"st":32,"dx":30,"rs":60,"vt":90,"md":20,"tc":24,"sl":70}
 
 tellraw @s [{"text":"❖ Loaded stats of Firekeeper Eriza, once of the ","color":"gray"},{"text":"Cerulean Court","color":"blue"},{"text":".","color":"gray"}]

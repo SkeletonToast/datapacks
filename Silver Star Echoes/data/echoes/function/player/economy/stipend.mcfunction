@@ -32,7 +32,7 @@ execute unless score @s generic_s matches 0 run return fail
 execute unless score @s generic_v matches 0 run return fail
 execute unless score @s generic_n matches 0 run return fail
 
-# stipend choice
+# oaths that get to choose their stipend currency
     # bgah
     # ashengard
     # cindersworn

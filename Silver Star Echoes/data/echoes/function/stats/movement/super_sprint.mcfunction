@@ -2,7 +2,6 @@
     execute unless score $sse.gamerule.monarch_mode true matches 1 as @s[scores={input.forward=1..,input.backward=1..}] run return fail
     execute unless score $sse.gamerule.monarch_mode true matches 1 as @s[scores={input.left=1..,input.right=1..}] run return fail
 
-
     title @s[scores={encumbrance_unadjusted=30..}] actionbar {text:"!! You are too encumbered to move any faster. !!",color:"red"}
     scoreboard players set @s[scores={encumbrance_unadjusted=30..}] pause_actionbars 40
     execute if score @s encumbrance_unadjusted matches 30.. run return fail
@@ -59,6 +58,7 @@
 # super jumping
     execute if score @s SuperSprintTime >= @s SurgeSprintThreshold run tag @s[tag=SurgeSprintEligible,scores={Dexterity=70..,OnGround=1}] add SurgeJumpEligible
     tag @s[predicate=ss_lib:is/swimming] remove SurgeJumpEligible
+    execute unless score $sse.gamerule.monarch_mode true matches 1 run tag @s remove SurgeJumpEligible
     execute as @s[tag=SurgeJumpEligible,scores={input.jump=1..}] run scoreboard players operation @s SuperSprintTime = @s SurgeSprintThreshold
         execute as @s[tag=SurgeJumpEligible,scores={input.jump=1..}] run scoreboard players operation @s SuperSprintTime /= #const.2 value
     execute as @s[tag=SurgeJumpEligible,scores={input.jump=1..}] run scoreboard players set $strength player_motion.api.launch 10000

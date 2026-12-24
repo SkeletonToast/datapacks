@@ -141,19 +141,32 @@ Other General Changes
 ## Armory
 - maybe create some mathematical way to decrease effective armor? it would calculate how effective armor should actually be and just give you a flat reduction based on it
 
+## Talisman
+The current talisman system is good, and will work just fine for echoes, but it honestly might be good to make it into a solo library
+- instead of relying on banks and numerical ids, it would just do the gamerule thing of having string ids, and it would use storage to check whether or not players have a certain talisman equipped
+- part of the unequip process would be clearing their data for specific talismans, so you could either create a score that defines if they have it equipped, or just check storage
+    - there should probably be some easier way to do it than to check for storage every single tick, especially if you're checking ALL talismans for EVERY character. that'd just nuke performance
+
 ## Echoes
 Priority
 - talismans
+    - actually make them
 - rallying
 - elixir effects
 - oath effects
 - radiation
 - exhaustion
 
-Changes
+base mind magic
 - cool healing idea, expend one level (or a set amount of points) by double tapping right and left at the same time, and it heals like a heart
+- double tap sprint to instantly go to max sprint speed, but costs a level
+- draining xp to do skills has some kind of lasting effect, like if you use a lot of skills in quick succession, you get like "memory sickness" or something, and continue to hemhorrage xp for a time after that
+    - make a unified xp drain function
+
+Changes
+- add cosmetic particles for super sprinting
 - let skeletons mount nearby spiders
-    - maybe just a new mob, like a zombie cavalier? could mount a bunch of different stuff
+    - maybe just a new mob, like a zombie/skeleton cavalier? could mount a bunch of different stuff
 - maybe think of fun new features for monarch mode
 - why do guns do so little damage??? this is not correct
 - let certain raiders use guns instead of crossbows lol
@@ -162,12 +175,15 @@ Changes
 - look for opportunities to move things to post functions
     - as a general rule: things should be in post function if they do not affect other parts of the datapack. if any sort of attribute or anything is applied, and it doesn't feed into something else, put the whole calculation into post function
     - think of proficiency
+- maybe add some kind of "inspiration" stat that would be like a general all-purpose buff thing
+    - if it was over a certain amount, maybe it would enable surge sprinting for the user?
 - figure out a system for oath relations / rallying
 - finish oath effects
 - track player "attendance" over a month, and use it to downscale stipends if they weren't online very much
     - alternatively, maybe they just have to do a certain amount of tasks for their oath to actually get their stipend
 - rename items
     - rename cocoa beans to something else
+        - something coffee-ish
     - rename mending to frail mending or something
 - make some sort of mechanic or item that makes you immune to void damage
     - astyrian shadowshield

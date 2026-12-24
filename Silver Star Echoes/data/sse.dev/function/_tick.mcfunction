@@ -34,7 +34,7 @@ function gamerule:custom/tick_bool {source:sse,gamerule:scale_attributes}
 function gamerule:custom/tick_bool {source:sse,gamerule:surge_sprinting}
 function gamerule:custom/tick_bool {source:sse,gamerule:sparrow_elytra_scaling}
 function gamerule:custom/tick_bool {source:sse,gamerule:epr_scaling}
-    execute as @a[scores={sse.gamerule.monarch_mode=-1..1}] unless score @s sse.gamerule.monarch_mode matches 0 if score $sse.gamerule.monarch_mode true matches 0 run tellraw @s [{"text":"Monarch Mode","color":"red"},{"text":" has been enabled. Be aware that this does mode not reflect the intended game experience.","color":"gray"},"\n",{"text":"Savor the full breadth of the Echo's power.","color":"gray"}]
+    execute as @a[scores={sse.gamerule.monarch_mode=-1..1}] unless score @s sse.gamerule.monarch_mode matches 0 if score $sse.gamerule.monarch_mode true matches 0 run tellraw @a [{"text":"Monarch Mode","color":"red"},{"text":" has been enabled. Be aware that this does mode not reflect the intended game experience.","color":"gray"},"\n",{"text":"+ All players are on Monarch difficulty","color":"gray"},"\n",{"text":"+ All players have +1 air-dash with Elytra","color":"gray"},"\n",{"text":"+ Sprint Storing is enabled","color":"gray"},"\n",{"text":"+ Surge Jumping is enabled","color":"gray"},"\n",{"text":"+ All players accelerate faster when sprinting","color":"gray"},"\n",{"text":"+ Double tap sprint to spend xp and immediately accelerate to maximum sprinting speed","color":"gray"}]
 function gamerule:custom/tick_bool {source:sse,gamerule:monarch_mode}
 # function gamerule:custom/tick_bool {source:sse,gamerule:aegis_self_visibility}
 # function gamerule:custom/tick_bool {source:sse,gamerule:aegis_visibility}

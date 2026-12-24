@@ -1,4 +1,5 @@
 execute unless score @s sse.difficulty matches 0.. run scoreboard players set @s sse.difficulty 4
+execute if score $sse.gamerule.monarch_mode true matches 1 run scoreboard players set @s sse.difficulty 7
 
 # 1: Homesteader
 scoreboard players set @s[scores={sse.difficulty=1}] sse.difficulty.attribute_limit 20
@@ -86,5 +87,5 @@ scoreboard players set @s[scores={sse.difficulty=7}] sse.difficulty.radiation_mu
 scoreboard players set @s[scores={sse.difficulty=7}] sse.difficulty.leveling_multiplier 150
 
     # monarch combat entry
-    execute if score $echoes.schedule.heartbeat value matches 0 run function ss_lib:fetch/weapon {s:"@a[scores={sse.difficulty=7,in_combat=0}]"}
-    execute if score $echoes.schedule.heartbeat value matches 0 run scoreboard players add @a[scores={sse.difficulty=7,in_combat=0,WeaponType=1..}] in_combat 5600
+    execute if score $echoes.schedule.heartbeat value matches 0 run function ss_lib:fetch/weapon {s:"@a[scores={sse.difficulty=7,in_combat=0..}]"}
+    execute if score $echoes.schedule.heartbeat value matches 0 run scoreboard players set @a[scores={sse.difficulty=7,in_combat=0..5599,WeaponType=1..}] in_combat 5600

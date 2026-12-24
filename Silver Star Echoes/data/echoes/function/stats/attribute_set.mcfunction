@@ -41,6 +41,7 @@ execute store result score @s generic_h run attribute @s scale get 100
             # this sets base max health, so don't worry about subtracting Tenacity or anything
 
 # movement_speed: +Dex / 1000
+    tag @s remove SuperSprinting
     scoreboard players operation @s smooth_sprint_multiplier = @s Food
         function math:divide/int {score:"@s smooth_sprint_multiplier",div:6}
     execute if score $sse.gamerule.monarch_mode true matches 1 run scoreboard players operation @s smooth_sprint_multiplier *= #const.2 value
@@ -59,10 +60,9 @@ execute store result score @s generic_h run attribute @s scale get 100
     execute if score @s sse.gamerule.smooth_sprinting matches 1 as @s[scores={SprintTime=1..,StrafeTime=0}] if score @s generic_attribute > @s generic_c run scoreboard players operation @s generic_attribute = @s generic_c
 
         # strafing
-        execute as @s[scores={SprintTime=..0}] run function echoes:stats/movement/strafe
+        execute as @s[scores={SprintTime=0}] run function echoes:stats/movement/strafe
             scoreboard players operation @s generic_c = @s StrafeTime
                 scoreboard players operation @s generic_c *= @s smooth_sprint_multiplier
-            tag @s remove SuperSprinting
             execute if score @s sse.gamerule.smooth_sprinting matches 1 as @s[scores={StrafeTime=1..}] if score @s generic_attribute > @s generic_c run scoreboard players operation @s generic_attribute = @s generic_c
 
             # super sprinting
@@ -70,6 +70,12 @@ execute store result score @s generic_h run attribute @s scale get 100
             execute as @s[scores={SprintTime=40..,sse.Hunger=..3,SneakTime=0,input.sprint=1..}] run function echoes:stats/movement/super_sprint
             execute as @s[scores={StrafeTime=20..,SprintTime=0,SneakTime=0,input.sprint=1..}] run function echoes:stats/movement/super_sprint
             scoreboard players set @s[tag=!SuperSprinting] SuperSprintTime 0
+
+            # sprint double tap
+            execute if score $sse.gamerule.monarch_mode true matches 1 as @s[scores={input.sprint.down=0,input.sprint.up=..5,sse.Hunger=0},level=1..,predicate=echoes:strafing] unless score @s SuperSprintTime >= @s SurgeSprintThreshold run scoreboard players operation @s SuperSprintTime = @s SurgeSprintThreshold
+            execute if score $sse.gamerule.monarch_mode true matches 1 as @s[scores={input.sprint.down=0,input.sprint.up=..5,sse.Hunger=0,input.forward=1..},level=1..,predicate=echoes:strafing] unless score @s SprintTime >= @s SurgeSprintThreshold run scoreboard players operation @s SprintTime = @s SurgeSprintThreshold
+            execute if score $sse.gamerule.monarch_mode true matches 1 as @s[scores={input.sprint.down=0,input.sprint.up=..5,sse.Hunger=0,input.forward=..0},level=1..,predicate=echoes:strafing] unless score @s StrafeTime >= @s SurgeSprintThreshold run scoreboard players operation @s StrafeTime = @s SurgeSprintThreshold
+            execute if score $sse.gamerule.monarch_mode true matches 1 as @s[scores={input.sprint.down=0,input.sprint.up=..5,sse.Hunger=0},level=1..,predicate=echoes:strafing] unless score @s SuperSprintTime > @s SurgeSprintThreshold run xp add @s -10 points
 
         # diseligibility
         scoreboard players set @s[scores={SprintTime=..0,StrafeTime=..0}] generic_attribute 0

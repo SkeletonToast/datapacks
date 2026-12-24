@@ -62,7 +62,7 @@ scoreboard players set @a[team=draesir_ordonna] sse.allegiance 130
 scoreboard players set @a[team=proscript] sse.allegiance 150
 
 # havoc
-scoreboard players set @a[team=havoc_allegiant] sse.allegiance 160
+scoreboard players set @a[team=havoc] sse.allegiance 160
 
 # nightbrands
 scoreboard players set @a[team=nightbrand] sse.allegiance 170

@@ -33,13 +33,13 @@
  data merge storage echoes:oaths.2 {allies:[ 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 1, 0, 1, 2, 2, 0,-1,-2, 1, 1, 0]}
  data merge storage echoes:oaths.3 {allies:[ 1, 2, 2, 3, 2, 2, 2, 2, 2, 2, 1, 0, 1, 2, 2, 0,-1,-2, 1, 1,-1]}
  data merge storage echoes:oaths.4 {allies:[ 1, 1, 2, 2, 3, 1, 1, 2, 1, 1, 1, 0, 1, 0, 0, 2, 2,-2, 1, 1,-2]}
- data merge storage echoes:oaths.5 {allies:[ 2, 2, 2, 2, 1, 3, 2, 2, 1, 0, 1, 0, 1, 1, 1, 0, 0,-2, 1, 1, 1]}
+ data merge storage echoes:oaths.5 {allies:[ 2, 2, 2, 2, 1, 3, 2, 2, 1, 1, 1, 2, 1, 1, 1, 0, 0,-2, 1, 1, 1]}
  data merge storage echoes:oaths.6 {allies:[ 2, 2, 2, 2, 1, 2, 3, 2, 1, 0, 1, 0, 1, 1, 1, 0, 0,-2, 1, 1, 1]}
  data merge storage echoes:oaths.7 {allies:[ 2, 2, 2, 2, 2, 2, 2, 3, 1, 0, 1, 0, 1, 1, 1, 0, 0,-1, 1, 1, 1]}
  data merge storage echoes:oaths.8 {allies:[ 1, 2, 2, 2, 1, 1, 1, 1, 3, 2, 2, 1, 1, 1, 1, 1, 1,-1, 1, 1, 1]}
- data merge storage echoes:oaths.9 {allies:[ 1, 2, 2, 2, 1, 0, 0, 0, 2, 3, 2, 1, 1, 1, 1, 1, 1,-1, 1, 1, 1]}
+ data merge storage echoes:oaths.9 {allies:[ 1, 2, 2, 2, 1, 1, 0, 0, 2, 3, 2, 1, 1, 1, 1, 1, 1,-1, 1, 1, 1]}
 data merge storage echoes:oaths.10 {allies:[ 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 1, 2, 1, 1, 2, 1, 0, 1, 2, 1]}
-data merge storage echoes:oaths.11 {allies:[ 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 3, 0, 0, 0,-1,-2,-1, 0, 0, 0]}
+data merge storage echoes:oaths.11 {allies:[ 0, 0, 0, 0, 0, 2, 0, 0, 1, 1, 1, 3, 0, 0, 0,-1,-2,-1, 0, 0, 0]}
 data merge storage echoes:oaths.12 {allies:[ 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 3, 2, 1, 1, 1,-1, 2, 2, 2]}
 data merge storage echoes:oaths.13 {allies:[ 0, 1, 2, 2, 0, 1, 1, 1, 1, 1, 1, 0, 2, 3, 2, 1, 1,-1, 1, 0, 1]}
 data merge storage echoes:oaths.14 {allies:[ 0, 1, 2, 2, 0, 1, 1, 1, 1, 1, 1, 0, 1, 2, 3, 2, 1, 0, 1, 1, 1]}
